@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 CLASSES = ["중복", "유사·관련", "무관"]
@@ -17,10 +18,21 @@ def load_csv_rows(path: Path) -> tuple[list[str], list[dict[str, str]]]:
     if not path.exists():
         raise FileNotFoundError(f"CSV 파일을 찾을 수 없습니다: {path}")
     with path.open("r", encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f)
-        if not reader.fieldnames:
-            raise ValueError(f"CSV 헤더가 비어 있습니다: {path}")
-        return list(reader.fieldnames), list(reader)
+        try:
+            reader = csv.DictReader(f, strict=True)
+            fields = reader.fieldnames
+            if not fields or any(not field.strip() for field in fields):
+                raise ValueError(f"CSV 헤더가 비어 있습니다: {path}")
+            if len(fields) != len(set(fields)):
+                raise ValueError(f"CSV에 중복된 헤더가 있습니다: {path}")
+            rows = []
+            for row in reader:
+                if None in row or any(value is None for value in row.values()):
+                    raise ValueError(f"CSV {reader.line_num}행의 열 개수가 헤더와 다릅니다: {path}")
+                rows.append(row)
+            return list(fields), rows
+        except csv.Error as error:
+            raise ValueError(f"CSV 형식이 올바르지 않습니다: {path}: {error}") from error
 
 
 def load_ground_truth(gt_path: Path, target_split: str = "test") -> dict[str, dict[str, str]]:
@@ -73,6 +85,8 @@ def evaluate_single_predictions(
     duplicate_pred_ids: list[str] = []
     invalid_pred_labels: list[tuple[str, str]] = []
     extra_pred_ids: list[str] = []
+    failed_pred_ids: list[str] = []
+    source_mismatch_fields: dict[str, list[str]] = {}
 
     for idx, row in enumerate(rows, start=2):
         case_id = (row.get("case_id") or "").strip()
@@ -90,6 +104,19 @@ def evaluate_single_predictions(
             invalid_pred_labels.append((case_id, pred_label))
 
         pred_map[case_id] = {k: (v or "").strip() for k, v in row.items()}
+        prediction = pred_map[case_id]
+        # 최소 형식(case_id, pred_label)은 계속 지원하되, 추론기의 상태와 원문이
+        # 제공되면 함께 검사합니다. 오류 응답/다른 입력의 결과를 정답으로 세지 않습니다.
+        if (("status" in fieldnames and prediction.get("status") != "ok")
+                or prediction.get("error")):
+            failed_pred_ids.append(case_id)
+        mismatched = [
+            field for field in ("req_a_id", "req_b_id", "req_a_text", "req_b_text")
+            if field in fieldnames and field in gt_map[case_id]
+            and prediction.get(field, "") != gt_map[case_id][field]
+        ]
+        if mismatched:
+            source_mismatch_fields[case_id] = mismatched
 
     missing_pred_ids = sorted(set(gt_map.keys()) - set(pred_map.keys()))
 
@@ -130,14 +157,27 @@ def evaluate_single_predictions(
         pred_row = pred_map[case_id]
         y_pred = pred_row["pred_label"]
 
-        if y_pred not in VALID_LABELS:
-            unpredicted_by_gt[y_true] += 1
+        invalid_tag = ""
+        fallback_reason = ""
+        if case_id in duplicate_pred_ids:
+            invalid_tag = "[DUPLICATE]"
+            fallback_reason = "동일 case_id의 예측이 여러 개여서 단일 판정으로 확정할 수 없음"
+        elif case_id in source_mismatch_fields:
+            invalid_tag = "[SOURCE_MISMATCH]"
+            fallback_reason = "정답과 예측의 입력이 다름: " + ", ".join(source_mismatch_fields[case_id])
+        elif y_pred not in VALID_LABELS:
             invalid_tag = f"[INVALID:{y_pred}]" if y_pred else "[INVALID_JSON_OR_EMPTY]"
             fallback_reason = (
-                pred_row.get("pred_reason")
-                or pred_row.get("error")
+                pred_row.get("error")
+                or pred_row.get("pred_reason")
                 or "유효하지 않은 pred_label 또는 JSON 파싱 실패"
             )
+        elif case_id in failed_pred_ids:
+            invalid_tag = "[FAILED]"
+            fallback_reason = pred_row.get("error") or f"유효하지 않은 추론 상태: {pred_row.get('status', '')!r}"
+
+        if invalid_tag:
+            unpredicted_by_gt[y_true] += 1
             error_cases.append(
                 {
                     "model": model_name,
@@ -228,6 +268,8 @@ def evaluate_single_predictions(
         len(missing_pred_ids) == 0
         and len(invalid_pred_labels) == 0
         and len(duplicate_pred_ids) == 0
+        and len(failed_pred_ids) == 0
+        and len(source_mismatch_fields) == 0
     )
 
     return {
@@ -250,6 +292,8 @@ def evaluate_single_predictions(
         "duplicate_pred_ids": sorted(set(duplicate_pred_ids)),
         "extra_pred_ids": sorted(set(extra_pred_ids)),
         "invalid_pred_labels": invalid_pred_labels,
+        "failed_pred_ids": sorted(failed_pred_ids),
+        "source_mismatch_ids": sorted(source_mismatch_fields),
         "error_cases": error_cases,
     }
 
@@ -276,6 +320,10 @@ def print_single_report(res: dict) -> None:
         print(f"- [경고] 예측 중복 case_id ({len(res['duplicate_pred_ids'])}건): {res['duplicate_pred_ids']}")
     if res["invalid_pred_labels"]:
         print(f"- [경고] 잘못된 pred_label ({len(res['invalid_pred_labels'])}건): {res['invalid_pred_labels']}")
+    if res["failed_pred_ids"]:
+        print(f"- [경고] 추론 실패 case_id: {res['failed_pred_ids']}")
+    if res["source_mismatch_ids"]:
+        print(f"- [경고] 정답과 입력이 다른 case_id: {res['source_mismatch_ids']}")
 
     print("\n[클래스별 상세 성능 (누락·무효 예측은 FN에 포함)]")
     print(f"{'클래스':<12} {'Precision':>10} {'Recall':>10} {'F1-Score':>10} {'Support':>9} {'누락/무효':>9}")
@@ -300,9 +348,9 @@ def print_single_report(res: dict) -> None:
 
 
 def check_traceability(req_path: Path, final_results_path: Path) -> dict:
-    """최종 결과 CSV에 원본 요구사항 ID가 100% 누락 없이 포함되었는지 검증합니다."""
+    """최종 결과 CSV에 원본 요구사항 ID가 각각 정확히 한 번 포함되는지 검증합니다."""
     if req_path.suffix.lower() == ".json":
-        with req_path.open("r", encoding="utf-8") as f:
+        with req_path.open("r", encoding="utf-8-sig") as f:
             raw_data = json.load(f)
         if isinstance(raw_data, dict) and "requirements" in raw_data:
             req_rows = raw_data["requirements"]
@@ -311,27 +359,41 @@ def check_traceability(req_path: Path, final_results_path: Path) -> dict:
         else:
             raise ValueError(f"지원하지 않는 JSON 구조입니다: {req_path}")
     else:
-        _, req_rows = load_csv_rows(req_path)
+        req_fields, req_rows = load_csv_rows(req_path)
+        if "req_id" not in req_fields:
+            raise ValueError(f"원본 요구사항 CSV에 'req_id' 컬럼이 없습니다: {req_path}")
 
-    expected_ids = {(r.get("req_id") or "").strip() for r in req_rows if (r.get("req_id") or "").strip()}
+    if not isinstance(req_rows, list) or not req_rows:
+        raise ValueError("원본 요구사항은 비어 있지 않은 목록이어야 합니다.")
+    source_counts: Counter[str] = Counter()
+    for index, row in enumerate(req_rows, start=1):
+        if (not isinstance(row, dict) or not isinstance(row.get("req_id"), str)
+                or not row["req_id"].strip()):
+            raise ValueError(f"원본 요구사항 {index}번째 항목의 req_id가 비어 있거나 문자열이 아닙니다.")
+        source_counts[row["req_id"].strip()] += 1
+    expected_ids = set(source_counts)
+    duplicate_source_ids = sorted(rid for rid, count in source_counts.items() if count > 1)
 
     fieldnames, res_rows = load_csv_rows(final_results_path)
     if "req_ids" not in fieldnames:
         raise ValueError(f"최종 결과 CSV에 'req_ids' 컬럼이 없습니다: {final_results_path}")
 
-    covered_ids: set[str] = set()
-    for row in res_rows:
+    result_counts: Counter[str] = Counter()
+    empty_result_rows: list[int] = []
+    for index, row in enumerate(res_rows, start=2):
         raw_ids = (row.get("req_ids") or "").strip()
-        if not raw_ids:
-            continue
-        for token in raw_ids.split("|"):
-            rid = token.strip()
-            if rid:
-                covered_ids.add(rid)
+        ids = [token.strip() for token in raw_ids.split("|")]
+        if any(not rid for rid in ids):
+            empty_result_rows.append(index)
+        result_counts.update(rid for rid in ids if rid)
 
+    covered_ids = set(result_counts)
+    duplicate_result_ids = sorted(rid for rid, count in result_counts.items() if count > 1)
     missing_ids = sorted(expected_ids - covered_ids)
     unknown_ids = sorted(covered_ids - expected_ids)
     coverage_rate = (len(expected_ids & covered_ids) / len(expected_ids)) if expected_ids else 0.0
+    is_complete = not (missing_ids or unknown_ids or duplicate_source_ids
+                       or duplicate_result_ids or empty_result_rows)
 
     print("\n" + "=" * 60)
     print("[최종 결과 CSV 추적 가능성(Traceability) 검증]")
@@ -342,8 +404,16 @@ def check_traceability(req_path: Path, final_results_path: Path) -> dict:
         print(f"- [누락된 req_id]  : {missing_ids}")
     if unknown_ids:
         print(f"- [미등록 req_id]  : {unknown_ids}")
-    if not missing_ids and not unknown_ids:
-        print("- [통과] 모든 원본 요구사항이 그룹 또는 단독 항목으로 100% 연결되었습니다.")
+    if duplicate_source_ids:
+        print(f"- [원본 중복 req_id]: {duplicate_source_ids}")
+    if duplicate_result_ids:
+        print(f"- [결과 중복 req_id]: {duplicate_result_ids}")
+    if empty_result_rows:
+        print(f"- [빈 req_id가 있는 결과 행]: {empty_result_rows}")
+    if is_complete:
+        print("- [통과] 모든 원본 요구사항이 그룹 또는 단독 항목으로 정확히 한 번 연결되었습니다.")
+    else:
+        print("- [실패] 원본/결과 ID의 누락·미등록·중복 또는 빈 항목을 수정해야 합니다.")
 
     return {
         "expected_count": len(expected_ids),
@@ -351,6 +421,10 @@ def check_traceability(req_path: Path, final_results_path: Path) -> dict:
         "coverage_rate": coverage_rate,
         "missing_ids": missing_ids,
         "unknown_ids": unknown_ids,
+        "duplicate_source_ids": duplicate_source_ids,
+        "duplicate_result_ids": duplicate_result_ids,
+        "empty_result_rows": empty_result_rows,
+        "is_complete": is_complete,
     }
 
 
@@ -434,6 +508,17 @@ def main() -> int:
         help="(선택) 추적 가능성 검증용 최종 결과 final_results.csv 경로",
     )
     args = parser.parse_args()
+    if bool(args.req) != bool(args.final_results):
+        parser.error("추적 가능성 검증에는 --req와 --final_results를 함께 지정해야 합니다.")
+    input_paths = [args.gt]
+    input_paths.extend([args.pred] if args.pred is not None else [args.base_pred, args.ft_pred])
+    input_paths.extend(path for path in (args.req, args.final_results) if path is not None)
+    outputs = [args.error_out, args.report_out]
+    for index, output in enumerate(outputs):
+        for protected in [*input_paths, *outputs[:index]]:
+            if (output.resolve() == protected.resolve()
+                    or (output.exists() and protected.exists() and output.samefile(protected))):
+                parser.error(f"출력 경로는 입력 및 다른 출력 경로와 달라야 합니다: {output}")
 
     print("=" * 60)
     print("[모델 예측 성능 평가 시작]")
@@ -514,8 +599,9 @@ def main() -> int:
                 "target_improvement_passed": goal_imp_ok,
             }
 
+    # 성공한 재실행에서도 헤더만 있는 최신 파일을 써 이전 오류가 남지 않게 합니다.
+    save_error_cases(all_errors, args.error_out)
     if all_errors:
-        save_error_cases(all_errors, args.error_out)
         print(f"\n[오분류·누락 리포트] 총 {len(all_errors)}건 저장 완료 -> {args.error_out}")
     else:
         print("\n[오분류·누락 리포트] 오분류·누락 사례가 0건입니다.")
@@ -530,7 +616,7 @@ def main() -> int:
         f.write("\n")
     print(f"[평가 요약 JSON] 저장 완료 -> {args.report_out}")
 
-    return 0
+    return 0 if report_summary.get("traceability", {}).get("is_complete", True) else 1
 
 
 if __name__ == "__main__":

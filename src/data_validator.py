@@ -3,12 +3,14 @@
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 VALID_LABELS = {"중복", "유사·관련", "무관"}
 VALID_SPLITS = {"train", "val", "test"}
+SPREADSHEET_ERRORS = {"#NAME?", "#REF!", "#VALUE!", "#DIV/0!", "#N/A", "#NUM!", "#NULL!"}
 
 REQUIRED_REQ_COLUMNS = {"req_id", "doc_name", "doc_type", "source_location", "req_text"}
 REQUIRED_PAIR_COLUMNS = {
@@ -37,6 +39,30 @@ def _normalize_value(value: object) -> str:
     return str(value).strip()
 
 
+def _read_csv_rows(path: Path, required_columns: set[str]) -> tuple[list[dict], list[dict]]:
+    """잘린 CSV나 중복 헤더를 정상 데이터로 해석하지 않고 검증 오류로 반환합니다."""
+    rows, errors = [], []
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        try:
+            headers = reader.fieldnames or []
+            missing = required_columns - set(headers)
+            if missing or len(headers) != len(set(headers)) or any(not header.strip() for header in headers):
+                errors.append({"row": 1, "case_id": "-", "error_type": "SCHEMA_ERROR",
+                               "detail": f"{path.name}: 필수 열 누락 {sorted(missing)}, 중복 또는 빈 헤더를 확인하세요."})
+                return rows, errors
+            for row in reader:
+                rows.append(row)
+                if None in row or any(value is None for value in row.values()):
+                    errors.append({"row": reader.line_num, "case_id": row.get("case_id") or "-",
+                                   "error_type": "CSV_FORMAT_ERROR",
+                                   "detail": f"{path.name}: 헤더와 값 개수가 다릅니다. 쉼표·따옴표·잘린 행을 확인하세요."})
+        except csv.Error as error:
+            errors.append({"row": reader.line_num, "case_id": "-", "error_type": "CSV_FORMAT_ERROR",
+                           "detail": f"{path.name}: CSV 구문 오류: {error}"})
+    return rows, errors
+
+
 def load_requirements(path: Path) -> tuple[dict[str, dict[str, str]], list[dict[str, str]]]:
     """requirements.csv 또는 .requirements.json 파일을 읽어 req_id 매핑과 오류 목록을 반환합니다."""
     errors = []
@@ -46,7 +72,7 @@ def load_requirements(path: Path) -> tuple[dict[str, dict[str, str]], list[dict[
         raise FileNotFoundError(f"요구사항 파일을 찾을 수 없습니다: {path}")
 
     if path.suffix.lower() == ".json":
-        with path.open("r", encoding="utf-8") as f:
+        with path.open("r", encoding="utf-8-sig") as f:
             raw_data = json.load(f)
         if isinstance(raw_data, dict) and "requirements" in raw_data:
             rows = raw_data["requirements"]
@@ -55,23 +81,17 @@ def load_requirements(path: Path) -> tuple[dict[str, dict[str, str]], list[dict[
         else:
             raise ValueError(f"지원하지 않는 JSON 구조입니다(리스트 또는 requirements 키 필요): {path}")
     elif path.suffix.lower() == ".csv":
-        with path.open("r", encoding="utf-8-sig", newline="") as f:
-            reader = csv.DictReader(f)
-            if not reader.fieldnames:
-                raise ValueError(f"요구사항 CSV 헤더가 비어 있습니다: {path}")
-            missing_cols = REQUIRED_REQ_COLUMNS - set(reader.fieldnames)
-            if missing_cols:
-                errors.append(
-                    {
-                        "row": 1,
-                        "case_id": "-",
-                        "error_type": "SCHEMA_ERROR",
-                        "detail": f"requirements 파일에 필수 컬럼 누락: {sorted(missing_cols)}",
-                    }
-                )
-            rows = list(reader)
+        rows, errors = _read_csv_rows(path, REQUIRED_REQ_COLUMNS)
     else:
         raise ValueError(f"지원하지 않는 요구사항 파일 형식입니다(.csv 또는 .json만 가능): {path}")
+
+    if not isinstance(rows, list):
+        errors.append({"row": 1, "case_id": "-", "error_type": "SCHEMA_ERROR",
+                       "detail": "requirements 값은 요구사항 객체의 리스트여야 합니다."})
+        return req_map, errors
+    if not rows and not errors:
+        errors.append({"row": 1, "case_id": "-", "error_type": "EMPTY_DATASET",
+                       "detail": "요구사항 목록에 데이터가 없습니다."})
 
     for idx, row in enumerate(rows, start=2):
         if not isinstance(row, dict):
@@ -83,6 +103,16 @@ def load_requirements(path: Path) -> tuple[dict[str, dict[str, str]], list[dict[
                     "detail": "요구사항 항목이 객체(dict) 형식이 아닙니다.",
                 }
             )
+            continue
+
+        if path.suffix.lower() == ".csv" and (None in row or any(value is None for value in row.values())):
+            continue  # CSV 열 개수 오류는 위에서 보고했습니다.
+        missing_cols = REQUIRED_REQ_COLUMNS - set(row)
+        invalid_types = [key for key in REQUIRED_REQ_COLUMNS & set(row) if not isinstance(row[key], str)]
+        if missing_cols or invalid_types:
+            errors.append({"row": idx, "case_id": _normalize_value(row.get("req_id")) or "-",
+                           "error_type": "SCHEMA_ERROR",
+                           "detail": f"필수 항목 누락 {sorted(missing_cols)}, 문자열이 아닌 필수 항목 {sorted(invalid_types)}"})
             continue
 
         req_id = _normalize_value(row.get("req_id"))
@@ -119,6 +149,10 @@ def load_requirements(path: Path) -> tuple[dict[str, dict[str, str]], list[dict[
                     "detail": f"요구사항 '{req_id}'의 본문(req_text)이 비어 있습니다.",
                 }
             )
+
+        if req_text.upper() in SPREADSHEET_ERRORS:
+            errors.append({"row": idx, "case_id": req_id, "error_type": "SPREADSHEET_ERROR",
+                           "detail": f"요구사항 '{req_id}'의 본문이 스프레드시트 오류 값입니다: {req_text}"})
 
         req_map[req_id] = {k: _normalize_value(v) for k, v in row.items()}
 
@@ -159,39 +193,18 @@ def validate_pairs_csv(
     if not pairs_path.exists():
         raise FileNotFoundError(f"정답 쌍 CSV 파일을 찾을 수 없습니다: {pairs_path}")
 
-    errors = []
+    rows, errors = _read_csv_rows(pairs_path, REQUIRED_PAIR_COLUMNS)
     warnings = []
-
-    with pairs_path.open("r", encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f)
-        if not reader.fieldnames:
-            raise ValueError(f"정답 쌍 CSV 헤더가 비어 있습니다: {pairs_path}")
-
-        missing_cols = REQUIRED_PAIR_COLUMNS - set(reader.fieldnames)
-        if missing_cols:
-            errors.append(
-                {
-                    "row": 1,
-                    "case_id": "-",
-                    "error_type": "SCHEMA_ERROR",
-                    "detail": f"pairs CSV에 필수 컬럼 누락: {sorted(missing_cols)}",
-                }
-            )
-            return {
-                "is_valid": False,
-                "total_rows": 0,
-                "errors": errors,
-                "warnings": warnings,
-                "label_counts": {},
-                "split_counts": {},
-                "split_label_counts": {},
-            }
-
-        rows = list(reader)
+    if not rows and not errors:
+        errors.append({"row": 1, "case_id": "-", "error_type": "EMPTY_DATASET",
+                       "detail": "정답 쌍 CSV에 검사할 데이터가 없습니다."})
 
     seen_case_ids: dict[str, int] = {}
     seen_pairs: dict[tuple[str, str], str] = {}
     req_id_to_splits: dict[str, set[str]] = defaultdict(set)
+    req_text_to_splits: dict[str, set[str]] = defaultdict(set)
+    req_text_to_ids: dict[str, set[str]] = defaultdict(set)
+    text_by_req_id: dict[str, str] = {}
 
     label_counts: Counter = Counter()
     split_counts: Counter = Counter()
@@ -210,6 +223,8 @@ def validate_pairs_csv(
     ]
 
     for idx, row in enumerate(rows, start=2):
+        if None in row or any(value is None for value in row.values()):
+            continue  # CSV 열 개수 오류는 위에서 보고했습니다.
         case_id = _normalize_value(row.get("case_id")) or f"ROW-{idx}"
         req_a_id = _normalize_value(row.get("req_a_id"))
         req_b_id = _normalize_value(row.get("req_b_id"))
@@ -217,6 +232,17 @@ def validate_pairs_csv(
         req_b_text = _normalize_value(row.get("req_b_text"))
         label = _normalize_value(row.get("label"))
         split = _normalize_value(row.get("split"))
+
+        for req_id, req_text in ((req_a_id, req_a_text), (req_b_id, req_b_text)):
+            if req_text.upper() in SPREADSHEET_ERRORS:
+                errors.append({"row": idx, "case_id": case_id, "error_type": "SPREADSHEET_ERROR",
+                               "detail": f"요구사항 '{req_id}'의 본문이 스프레드시트 오류 값입니다: {req_text}"})
+            if req_id and req_text:
+                if req_id in text_by_req_id and text_by_req_id[req_id] != req_text:
+                    errors.append({"row": idx, "case_id": case_id, "error_type": "CONFLICTING_REQ_TEXT",
+                                   "detail": f"같은 요구사항 ID '{req_id}'가 서로 다른 본문으로 사용되었습니다."})
+                else:
+                    text_by_req_id[req_id] = req_text
 
         # 1. 필수 항목 누락 검사
         for col in required_non_empty:
@@ -349,6 +375,12 @@ def validate_pairs_csv(
                     req_id_to_splits[req_a_id].add(split)
                 if req_b_id:
                     req_id_to_splits[req_b_id].add(split)
+                for req_id, req_text in ((req_a_id, req_a_text), (req_b_id, req_b_text)):
+                    # 학습 코드 read_gold와 같은 기준으로 공백·글머리 차이를 제거합니다.
+                    text_key = re.sub(r"[^가-힣A-Za-z0-9]", "", req_text)
+                    if text_key:
+                        req_text_to_splits[text_key].add(split)
+                        req_text_to_ids[text_key].add(req_id)
 
     # 7. 분할 간 동일 req_id 중복(데이터 누수) 검사
     for req_id, splits in sorted(req_id_to_splits.items()):
@@ -361,6 +393,12 @@ def validate_pairs_csv(
                     "detail": f"요구사항 '{req_id}'가 여러 분할({sorted(splits)})에 동시에 포함되어 데이터 누수가 발생했습니다.",
                 }
             )
+
+    for text_key, splits in req_text_to_splits.items():
+        if len(splits) > 1:
+            ids = sorted(req_text_to_ids[text_key])
+            errors.append({"row": "-", "case_id": " | ".join(ids), "error_type": "TEXT_DATA_LEAKAGE",
+                           "detail": f"동일한 본문의 요구사항 {ids}가 여러 분할({sorted(splits)})에 포함되었습니다."})
 
     return {
         "is_valid": len(errors) == 0,
@@ -415,11 +453,20 @@ def main() -> int:
         help="요구사항 목록에 없는 외부 문서 req_id 오류 허용",
     )
     args = parser.parse_args()
+    if args.error_out.resolve() in {path.resolve() for path in [*args.req, args.pairs]}:
+        parser.error("오류 보고서 경로는 입력 요구사항·정답 쌍 파일과 달라야 합니다.")
 
     print("=" * 60)
     print("[데이터 검증 시작]")
     print(f"- 요구사항 목록: {[str(p) for p in args.req]}")
     print(f"- 정답 쌍 파일 : {args.pairs}")
+    skipped_checks = []
+    if args.allow_unknown_req_id:
+        skipped_checks.append("미등록 ID 검사 생략 (--allow_unknown_req_id)")
+    if args.ignore_text_mismatch:
+        skipped_checks.append("원문 대조 생략 (--ignore_text_mismatch)")
+    for check in skipped_checks:
+        print(f"- 검사 범위: {check}")
     print("=" * 60)
 
     req_map, req_errors = load_multiple_requirements(args.req)
@@ -447,15 +494,19 @@ def main() -> int:
         for w in result["warnings"]:
             print(f"  - (행 {w['row']} | {w['case_id']}) [{w['error_type']}] {w['detail']}")
 
+    # 성공한 실행에서도 지난 실패 보고서를 남겨 두지 않습니다.
+    save_error_report(all_errors, args.error_out)
     if all_errors:
         print(f"\n[검증 실패] 총 {len(all_errors)}건의 오류가 발견되었습니다:")
         for err in all_errors:
             print(f"  - (행 {err['row']} | {err['case_id']}) [{err['error_type']}] {err['detail']}")
-        save_error_report(all_errors, args.error_out)
         print(f"\n오류 목록 저장 완료 -> {args.error_out}")
         return 1
 
-    print("\n[검증 통과] 형식, 라벨, ID 참조, 중복 쌍, 분할 데이터 누수 오류가 0건입니다.")
+    print("\n[검증 통과] 수행한 검사에서 오류가 0건입니다.")
+    if skipped_checks:
+        print("생략한 검사는 통과 판정에 포함되지 않습니다: " + "; ".join(skipped_checks))
+    print(f"오류 목록 갱신 완료 (0건) -> {args.error_out}")
     return 0
 
 
