@@ -11,6 +11,7 @@ import re
 import sys
 import time
 import threading
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -56,6 +57,7 @@ class InferenceConfig:
     max_new_tokens: int = 384
     seed: int = 42
     adapter: Path | None = None
+    merge_adapter: bool = False
 
     def __post_init__(self):
         if self.device not in {"cuda", "cpu"}:
@@ -64,6 +66,8 @@ class InferenceConfig:
             raise ValueError("토큰 제한은 1 이상이어야 합니다.")
         if not 0 <= self.seed < 2**32:
             raise ValueError("seed는 0 이상 2**32 미만이어야 합니다.")
+        if type(self.merge_adapter) is not bool:
+            raise ValueError("merge_adapter는 참 또는 거짓이어야 합니다.")
 
     @property
     def resolved_revision(self):
@@ -308,6 +312,10 @@ class RequirementClassifier:
             self.model = PeftModel.from_pretrained(self.model, str(adapter_path),
                                                   is_trainable=False, local_files_only=True)
         self.model.eval()
+        self._adapter_merge = None
+        if self.config.adapter is not None and self.config.merge_adapter:
+            from src.adapter_merging import ExactAdapterMerge
+            self._adapter_merge = ExactAdapterMerge(self.model)
         self.metadata = {
             "model_id": self.config.model_id,
             "revision": model_path.name if re.fullmatch(r"[0-9a-f]{40}", model_path.name) else self.config.resolved_revision,
@@ -320,12 +328,34 @@ class RequirementClassifier:
             "environment": self.environment,
             "adapter": str(self.config.adapter.resolve()) if self.config.adapter else None,
             "adapter_training": adapter_info,
+            "adapter_execution": {
+                "pair_mode": ("merged" if self.config.merge_adapter else "separate") if adapter_info else "none",
+                "summary_mode": "base_model",
+                "base_restore": "exact_cpu_snapshot" if self._adapter_merge else "not_needed",
+            },
             "relation_generation": {"do_sample": False, "max_prefix_tokens": RELATION_MAX_NEW_TOKENS,
                                     "response_format": "label_prefix", "fallback": "full_json"},
         }
 
-    def predict_pair(self, pair: dict) -> dict:
+    @property
+    def is_usable(self):
+        controller = getattr(self, "_adapter_merge", None)
+        return controller is None or not controller.unusable
+
+    @contextmanager
+    def classification_session(self):
+        """Merge once for all batches and restore exact base weights on exit.
+
+        Document/CLI callers can wrap many predict calls in one outer session.
+        Individual calls remain safe and nested sessions reuse the same merge.
+        """
         with getattr(self, "_generation_lock", threading.RLock()):
+            controller = getattr(self, "_adapter_merge", None)
+            with controller.session() if controller is not None else nullcontext():
+                yield
+
+    def predict_pair(self, pair: dict) -> dict:
+        with self.classification_session():
             return self._predict_pair(pair)
 
     def _predict_pair(self, pair: dict) -> dict:
@@ -379,7 +409,9 @@ class RequirementClassifier:
             raise ValueError("batch_size는 1 이상의 정수여야 합니다.")
         pairs = [validate_pair(pair) for pair in pairs]
         records = []
-        with self._generation_lock:
+        if not pairs:
+            return records
+        with self.classification_session():
             for start in range(0, len(pairs), batch_size):
                 records.extend(self._predict_batch(pairs[start:start + batch_size]))
         return records
@@ -394,7 +426,9 @@ class RequirementClassifier:
             raise ValueError("batch_size는 1 이상의 정수여야 합니다.")
         pairs = [validate_pair(pair) for pair in pairs]
         records = []
-        with self._generation_lock:
+        if not pairs:
+            return records
+        with self.classification_session():
             for start in range(0, len(pairs), batch_size):
                 records.extend(self._predict_relation_batch(pairs[start:start + batch_size]))
         return records
@@ -561,6 +595,9 @@ class RequirementClassifier:
         import torch
 
         with self._generation_lock:
+            controller = getattr(self, "_adapter_merge", None)
+            if not self.is_usable or (controller is not None and controller.active):
+                raise RuntimeError("기본 가중치 복원이 끝나기 전에는 그룹 요약을 실행할 수 없습니다.")
             prompt = self.tokenizer.apply_chat_template(
                 build_summary_messages(requirements), tokenize=False,
                 add_generation_prompt=True, enable_thinking=False)
@@ -636,6 +673,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-new-tokens", type=int, default=384)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--adapter", type=Path, help="src.train으로 저장한 Adapter 폴더")
+    parser.add_argument("--merge-adapter", action="store_true", help="쌍 비교 중 Adapter를 병합하고 종료 시 기본 가중치를 복원")
     args = parser.parse_args(argv)
     if args.check_env:
         info = environment_info(args.device)
@@ -653,16 +691,18 @@ def main(argv: list[str] | None = None) -> int:
             model_id=args.model, revision=args.revision, device=args.device,
             cache_dir=args.cache_dir, local_files_only=args.local_files_only,
             max_input_tokens=args.max_input_tokens, max_new_tokens=args.max_new_tokens, seed=args.seed,
-            adapter=args.adapter,
+            adapter=args.adapter, merge_adapter=args.merge_adapter,
         )
         print(f"모델 로딩: {config.model_id} / {config.device}", file=sys.stderr, flush=True)
         classifier = RequirementClassifier(config)
         records = []
-        for index, pair in enumerate(pairs, start=1):
-            record = classifier.predict_pair(pair)
-            records.append(record)
-            print(f"[{index}/{len(pairs)}] {pair['case_id']}: {record['pred_label'] or record['error']}",
-                  file=sys.stderr, flush=True)
+        session = getattr(classifier, "classification_session", None)
+        with session() if callable(session) else nullcontext():
+            for index, pair in enumerate(pairs, start=1):
+                record = classifier.predict_pair(pair)
+                records.append(record)
+                print(f"[{index}/{len(pairs)}] {pair['case_id']}: {record['pred_label'] or record['error']}",
+                      file=sys.stderr, flush=True)
         report = save_predictions(records, {**classifier.metadata, "input_path": str(input_path.resolve()),
                                            "split": args.split if args.pairs else None}, args.out)
         print(f"저장: {args.out} (성공 {report['succeeded']} / 실패 {report['failed']})")

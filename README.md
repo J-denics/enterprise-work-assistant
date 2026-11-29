@@ -236,6 +236,14 @@ uv sync --locked --extra training --python 3.13
 
 실행 기록은 `artifacts/rfp3-qlora-relabelled-20261127/speed_optimization/val/` 및 `test/`의 `performance.json`과 반복별 CSV/JSON에 있습니다. 화면에서도 현재 모델의 해시와 일치하는 test 보고서를 표시합니다.
 
+### Adapter 병합 가속
+
+화면의 `학습 어댑터 병합 가속`은 학습 모델에서 기본으로 켜집니다. 문서의 모든 쌍을 비교하는 동안 LoRA를 한 번 병합하고, 비교가 끝나면 CPU에 보관한 기본 가중치를 정확히 복원한 뒤 그룹 요약을 실행합니다. 예외나 취소 때도 복원하며, 복원 실패 모델은 다시 사용하지 않습니다. 모델·Adapter 파일 자체는 수정하지 않습니다.
+
+현재 Qwen3-1.7B 모델은 비교 중 시스템 RAM을 약 2.625GiB 추가 사용하고 종료 후 해제합니다. 옵션을 끄면 기존 분리 추론으로 돌아갑니다. 배치 크기와 상세 설명 설정은 별도이며, 이동용 패키지의 기본 배치 1은 유지됩니다. CLI에서는 `python -m src.analysis --input <문서> --out <결과.json> --adapter <adapter경로> --merge-adapter`로 사용할 수 있습니다. Python API의 `InferenceConfig.merge_adapter` 기본값은 False입니다.
+
+2026-11-30 문서 표본에서 병합으로 판정이 달라진 TER-001/COR-002, MAR-011/COR-008은 원문 의무를 대조해 `무관`이 더 타당하다고 검토했습니다. 이 검토는 전체 문서의 정답이나 팀 합의 라벨을 확정한 것이 아닙니다. 기존 평가 18쌍과 별도 문서 전체 실행 검증 결과는 작업 폴더의 `output/adapter_merge_20261130/`에 보관합니다. 기존 속도·정확도 보고서는 당시 실행 방식의 측정값이며 병합 실행의 새 측정값으로 해석하지 않습니다.
+
 ## 다음 단계
 
 - [x] 프로젝트 주제 및 초기 기능 범위 결정

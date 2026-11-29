@@ -182,6 +182,14 @@ class AppHelperTests(unittest.TestCase):
             self.assertEqual(calls[-1].max_new_tokens, 768)
             slot.load("latest", max_new_tokens=768)
             self.assertEqual(len(calls), previous_count + 1)
+            slot.load("latest", max_new_tokens=768, merge_adapter=False)
+            self.assertFalse(calls[-1].merge_adapter)
+            self.assertEqual(len(calls), previous_count + 2)
+            slot.classifier.is_usable = False
+            slot.load("latest", max_new_tokens=768, merge_adapter=False)
+            self.assertEqual(len(calls), previous_count + 3)
+            slot.load("latest", max_new_tokens=768, merge_adapter=False)
+            self.assertEqual(len(calls), previous_count + 3)
             with self.assertRaisesRegex(ValueError, "1 이상의 정수"):
                 slot.load("latest", max_new_tokens=0)
 
@@ -286,7 +294,7 @@ class AppRuntimeTests(unittest.TestCase):
             self.assert_page_ok()
             self.assertEqual(parser.call_count, 1)
             self.assertEqual(loader.call_count, 1)
-            loader.assert_called_once_with("latest", max_new_tokens=384)
+            loader.assert_called_once_with("latest", max_new_tokens=384, merge_adapter=True)
             self.assertEqual(self.at.selectbox(key="analysis_model_choice").value, "latest")
             self.assertEqual(classifier.calls, 1)
             self.assertEqual(self.at.session_state["analysis_result"], result)
@@ -306,6 +314,7 @@ class AppRuntimeTests(unittest.TestCase):
                 patch.object(app, "load_classifier", return_value=classifier):
             self.upload_and_extract()
             self.assertFalse(self.at.checkbox(key="analysis_detailed_pairs").value)
+            self.assertTrue(self.at.checkbox(key="analysis_merge_adapter").value)
             self.at.button[1].click().run()
             self.assert_page_ok()
             result = self.at.session_state["analysis_result"]
@@ -325,6 +334,19 @@ class AppRuntimeTests(unittest.TestCase):
             result = self.at.session_state["analysis_result"]
             self.assertEqual(result["run"]["pair_explanations"], "generated")
             self.assertEqual(result["groups"], groups)
+
+    def test_merge_toggle_clears_results_and_loads_unmerged_model(self):
+        with patch.object(app, "parse_rfp", return_value=sample_requirements()), \
+                patch.object(app, "load_classifier", return_value=FakeClassifier()) as loader:
+            self.upload_and_extract()
+            self.at.button[1].click().run()
+            self.assertIn("analysis_result", self.at.session_state)
+            self.at.checkbox(key="analysis_merge_adapter").uncheck().run()
+            self.assertNotIn("analysis_result", self.at.session_state)
+            self.assertIn("requirements", self.at.session_state)
+            self.at.button[1].click().run()
+            self.assert_page_ok()
+            loader.assert_called_with("latest", max_new_tokens=384, merge_adapter=False)
 
     def test_model_change_file_change_and_analysis_failure_clear_old_results(self):
         with patch.object(app, "parse_rfp", side_effect=lambda _: copy.deepcopy(sample_requirements())), \

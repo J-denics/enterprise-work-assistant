@@ -10,6 +10,7 @@ import io
 import json
 import sys
 import time
+from contextlib import nullcontext
 from itertools import combinations
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -105,26 +106,30 @@ def analyze_requirements(requirements: list[dict], classifier, progress_callback
     relation_output_limit = (min(RELATION_MAX_NEW_TOKENS, configured_output_limit)
                              if use_relations and type(configured_output_limit) is int else None)
     pair_started = time.perf_counter()
-    for start in range(0, len(pairs), batch_size):
-        batch = pairs[start:start + batch_size]
-        if callable(batch_predictor):
-            try:
-                predictions = batch_predictor(batch, batch_size=batch_size)
-                if not isinstance(predictions, list) or len(predictions) != len(batch):
-                    raise ValueError("배치 분류 결과의 개수가 입력과 다릅니다.")
-            except (RuntimeError, ValueError) as error:
-                predictions = [_error_record(pair, error) for pair in batch]
-        else:
-            predictions = []
-            for pair in batch:
+    session = getattr(classifier, "classification_session", None)
+    # Keep one merge across the document; restore even on progress cancellation.
+    # Summary calls below must see the exact original base model.
+    with session() if pairs and callable(session) else nullcontext():
+        for start in range(0, len(pairs), batch_size):
+            batch = pairs[start:start + batch_size]
+            if callable(batch_predictor):
                 try:
-                    predictions.append(classifier.predict_pair(pair))
+                    predictions = batch_predictor(batch, batch_size=batch_size)
+                    if not isinstance(predictions, list) or len(predictions) != len(batch):
+                        raise ValueError("배치 분류 결과의 개수가 입력과 다릅니다.")
                 except (RuntimeError, ValueError) as error:
-                    predictions.append(_error_record(pair, error))
-        records.extend(_checked_prediction(pair, pred, allow_label_prefix=use_relations)
-                       for pair, pred in zip(batch, predictions, strict=True))
-        if progress_callback:
-            progress_callback(len(records), len(pairs))
+                    predictions = [_error_record(pair, error) for pair in batch]
+            else:
+                predictions = []
+                for pair in batch:
+                    try:
+                        predictions.append(classifier.predict_pair(pair))
+                    except (RuntimeError, ValueError) as error:
+                        predictions.append(_error_record(pair, error))
+            records.extend(_checked_prediction(pair, pred, allow_label_prefix=use_relations)
+                           for pair, pred in zip(batch, predictions, strict=True))
+            if progress_callback:
+                progress_callback(len(records), len(pairs))
     pair_seconds = time.perf_counter() - pair_started
     failed = sum(row["status"] != "ok" for row in records)
     if failed:
@@ -219,6 +224,7 @@ def main(argv=None):
     parser.add_argument("--input", type=Path, required=True, help="요구사항 JSON 또는 PDF/HWP/HWPX")
     parser.add_argument("--out", type=Path, required=True, help="결과 JSON (그룹 CSV도 함께 저장)")
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--merge-adapter", action="store_true", help="쌍 비교 동안 Adapter 병합 가속 사용")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--max-input-tokens", type=int, default=4096)
@@ -247,7 +253,8 @@ def main(argv=None):
             print("로컬 모델 로딩 중...", file=sys.stderr, flush=True)
             classifier = RequirementClassifier(InferenceConfig(
                 adapter=args.adapter, device=args.device, local_files_only=not args.allow_download,
-                max_input_tokens=args.max_input_tokens, max_new_tokens=args.max_new_tokens))
+                max_input_tokens=args.max_input_tokens, max_new_tokens=args.max_new_tokens,
+                merge_adapter=args.merge_adapter))
         report = analyze_requirements(requirements, classifier, batch_size=args.batch_size,
                                       detailed_pairs=args.detailed_pairs,
                                       progress_callback=lambda done, total: print(f"비교 {done}/{total}", file=sys.stderr, flush=True))

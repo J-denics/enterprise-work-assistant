@@ -274,29 +274,37 @@ class _ModelSlot:
         self.classifier = None
         self.adapter = None
         self.max_new_tokens = None
+        self.merge_adapter = None
 
-    def load(self, model_key: str, max_new_tokens: int = 384):
+    def load(self, model_key: str, max_new_tokens: int = 384, merge_adapter: bool = True):
         from src.inference import InferenceConfig, RequirementClassifier
 
         if type(max_new_tokens) is not int or max_new_tokens < 1:
             raise ValueError("응답 최대 토큰은 1 이상의 정수여야 합니다.")
+        if type(merge_adapter) is not bool:
+            raise ValueError("Adapter 병합 설정은 참 또는 거짓이어야 합니다.")
         adapter = selected_model(model_key)["adapter"]
+        merge_adapter = merge_adapter and adapter is not None
         with self.lock:
             if (self.classifier is not None and self.adapter == adapter
-                    and self.max_new_tokens == max_new_tokens):
+                    and self.max_new_tokens == max_new_tokens and self.merge_adapter == merge_adapter
+                    and getattr(self.classifier, "is_usable", True)):
                 return self.classifier
             # 새 모델을 먼저 로딩하면 두 모델이 동시에 GPU 메모리를 점유하게 됩니다.
             self.classifier = None
             self.adapter = None
             self.max_new_tokens = None
+            self.merge_adapter = None
             gc.collect()
             torch = sys.modules.get("torch")
             if torch is not None and torch.cuda.is_available():
                 torch.cuda.empty_cache()
             self.classifier = RequirementClassifier(InferenceConfig(
-                adapter=adapter, local_files_only=True, max_new_tokens=max_new_tokens))
+                adapter=adapter, local_files_only=True, max_new_tokens=max_new_tokens,
+                merge_adapter=merge_adapter))
             self.adapter = adapter
             self.max_new_tokens = max_new_tokens
+            self.merge_adapter = merge_adapter
             return self.classifier
 
 
@@ -305,18 +313,19 @@ def model_slot():
     return _ModelSlot()
 
 
-def load_classifier(model_key: str, max_new_tokens: int = 384):
-    return model_slot().load(model_key, max_new_tokens=max_new_tokens)
+def load_classifier(model_key: str, max_new_tokens: int = 384, merge_adapter: bool = True):
+    return model_slot().load(model_key, max_new_tokens=max_new_tokens, merge_adapter=merge_adapter)
 
 
 def run_analysis(requirements: list[dict], model_key: str, progress_callback=None, batch_size: int = 4,
-                 max_new_tokens: int = 384, detailed_pairs: bool = False) -> dict:
+                 max_new_tokens: int = 384, detailed_pairs: bool = False, merge_adapter: bool = True) -> dict:
     """UI 외부에서도 교체·검증할 수 있는 실제 분석 호출 경계입니다."""
     from src.analysis import analyze_requirements
 
     # 모델 교체와 추론을 같은 잠금 범위에 두어 여러 세션의 분석을 안전하게 순서대로 실행합니다.
     with model_slot().lock:
-        classifier = load_classifier(model_key, max_new_tokens=max_new_tokens) if len(requirements) > 1 else None
+        classifier = load_classifier(model_key, max_new_tokens=max_new_tokens,
+                                     merge_adapter=merge_adapter) if len(requirements) > 1 else None
         return analyze_requirements(requirements, classifier, progress_callback=progress_callback,
                                     batch_size=batch_size, detailed_pairs=detailed_pairs)
 
@@ -454,6 +463,9 @@ def main() -> None:
             detailed_pairs = st.checkbox("쌍별 상세 설명 생성", value=False, key="analysis_detailed_pairs",
                                          on_change=clear_analysis,
                                          help="기본 분석은 관계 판정 후 그룹 요약과 원문별 조건을 제공합니다. 이 옵션을 켜면 모든 쌍의 상세 근거·차이점도 생성해 JSON에 저장하므로 더 오래 걸립니다.")
+            merge_adapter = st.checkbox("학습 어댑터 병합 가속", value=True, key="analysis_merge_adapter",
+                                        disabled=model["adapter"] is None, on_change=clear_analysis,
+                                        help="학습 모델의 비교를 빠르게 실행합니다. 현재 모델은 비교 중 시스템 메모리를 약 2.6GiB 추가 사용하고 종료 후 해제합니다. 끄면 기존 방식으로 실행합니다.")
             batch_size = st.selectbox("한 번에 비교할 쌍 수", [4, 2, 1], key="analysis_batch_size",
                                       on_change=clear_analysis,
                                       help="GPU 메모리 부족 오류가 나면 2 또는 1로 줄여 다시 분석하세요.")
@@ -482,7 +494,8 @@ def main() -> None:
             try:
                 with st.spinner("문서 전체를 비교하고 그룹 요약을 만들고 있어요."):
                     result = run_analysis(requirements, model_key, update_progress, batch_size=batch_size,
-                                          max_new_tokens=max_new_tokens, detailed_pairs=detailed_pairs)
+                                          max_new_tokens=max_new_tokens, detailed_pairs=detailed_pairs,
+                                          merge_adapter=merge_adapter)
                 st.session_state["analysis_result"] = result
                 st.session_state["analysis_model"] = model_label
             except Exception as error:
@@ -494,6 +507,9 @@ def main() -> None:
         if result is not None:
             if result["stats"]["pair_count"]:
                 st.caption(f"사용 모델: {st.session_state.get('analysis_model', model_label)}")
+                execution = result.get("run", {}).get("model", {}).get("adapter_execution", {})
+                if execution.get("pair_mode") in {"merged", "separate"}:
+                    st.caption("분석 시 어댑터 병합 가속: " + ("사용" if execution["pair_mode"] == "merged" else "미사용"))
             else:
                 st.caption("단독 요구사항은 모델 비교 없이 원문에서 요약했습니다.")
             render_analysis(result, requirements)
