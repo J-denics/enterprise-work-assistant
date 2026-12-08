@@ -8,6 +8,8 @@ NVIDIA AI CAMPUS 팀 프로젝트 — LLM 기반 제안요청서 요구사항 �
 
 > PDF·HWP·HWPX 추출 → 문서 전체 관계 분류 → 그룹화·원문 기반 요약 → 화면·CSV/JSON 다운로드를 연결했습니다. QLoRA 학습 및 Adapter 로딩도 지원합니다. 실행 방법은 [화면 가이드](guide_app.md), [파서 가이드](guide_parser.md), [추론 가이드](guide_inference.md)를 참고하세요. 화면에서 학습이 완료된 최신 라벨 모델·기존 라벨 모델·기본 모델을 선택하고 같은 평가 데이터의 비교 결과를 확인할 수 있습니다.
 
+결과 화면 개선본은 그룹 검색·필터, 실제 쌍별 판정 조회, 원문 나란히 보기를 제공합니다. [시연 화면과 실행 검증](docs/ui-review/README.md)에서 실제 로컬 모델로 실행한 결과와 남은 품질 검토 항목을 확인할 수 있습니다. [공개용 예시 PDF](examples/rfp-review-demo.pdf)는 기관 자료가 아닌 UI 검증용 가상 문서입니다.
+
 ## 프로젝트 정보
 
 | 항목 | 내용 |
@@ -54,6 +56,7 @@ src/
   evaluate.py          # 팀원1: 정답과 예측 비교 및 평가 점수 계산
   document_parser.py   # 팀원2: PDF·HWP 텍스트와 원문 위치 추출
   app.py               # 팀원2: 업로드·결과 화면 및 CSV 다운로드
+  result_view.py       # 결과 탐색: 그룹 필터·판정 근거·원문 대조
   train.py             # 팀원3: 데이터 분할·변환 및 QLoRA 학습
   inference.py         # 팀원3: 요구사항 구조화 및 관계 분류 추론
   analysis.py          # 팀원3: 문서 전체 비교·그룹화·요약 통합 API/CLI

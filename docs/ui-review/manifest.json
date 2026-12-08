@@ -1,0 +1,35 @@
+{
+  "verified_date": "2026-12-08",
+  "timezone": "Asia/Seoul",
+  "purpose": "UI workflow verification with an explicitly synthetic PDF; not an accuracy benchmark",
+  "base_commit": "1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43",
+  "raw_browser_download_sha256": "3521837868ade46172361dd720faa4142d0947343298de0da867d4e46da4d7ac",
+  "redacted_fields": [
+    "run.model.adapter",
+    "run.model.adapter_training.dataset"
+  ],
+  "redaction_preserves": [
+    "requirements",
+    "groups",
+    "pair_results",
+    "stats"
+  ],
+  "file_hash_policy": "UTF-8 text normalized to LF for py, toml, json; binary bytes for pdf and jpg",
+  "automated_tests": {
+    "command": "python -B -m unittest discover -s tests",
+    "passed": 169,
+    "after_final_header_adjustment": {
+      "test_app.py": 16
+    }
+  },
+  "files": {
+    "src/app.py": "1613028a94f0d435b41ae997e8d5c7ebc4335fe14cbab9109359aac9f0d40fee",
+    "src/result_view.py": "d656e96581a8037be5c239c482e33772977138fd4127ac38321006000ddfd2a1",
+    "tests/test_result_view.py": "e27b6b7968bc0dc7c1ac764bca5cf01643dcf13dec53580d860a2a570474fd83",
+    ".streamlit/config.toml": "b73ea894a3a3a547e39c3d787cbadb451deb9cc270bdd78a64cb7f34f49ba3db",
+    "examples/rfp-review-demo.pdf": "b4dca80841349eabb0192c16c66d3960d707dde4d5f292a016fbc10d4659d04f",
+    "docs/ui-review/analysis.json": "f4525eb53f568991f143e474fe003ee8e38d8cacd434ca5cd28ca185fd19df7b",
+    "docs/ui-review/source-comparison.jpg": "ebb7e4c7b44088fbf2d0e5a08d66cf1b7c6d15205a402d715b6302b017896ce7",
+    "docs/ui-review/overview.jpg": "aab036a93e34c7fb7a558b0ecab076807c9818fa74937bb9e925239ead4517c7"
+  }
+}
