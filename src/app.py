@@ -71,7 +71,9 @@ def available_models() -> dict[str, dict]:
             models[key] = {"label": label, "adapter": adapter, "training": info}
     models["base"] = {"label": BASE_MODEL_LABEL, "adapter": None, "training": None}
     if "latest" in models:
-        models = {"semantic": {**models["latest"], "label": "의미·업무 흐름 분석 (개선)",
+        models = {"equivalence": {**models["latest"], "label": "의미·시간 조건 분석 (최신 개선)",
+                                  "decision_policy": "function_v3"},
+                  "semantic": {**models["latest"], "label": "의미·업무 흐름 분석 (이전 개선)",
                                "decision_policy": "function_v2"},
                   "functional": {**models["latest"], "label": "기능·조건 중심 분석 (이전 개선)",
                                   "decision_policy": "function_v1"}, **models}
@@ -474,7 +476,9 @@ def main() -> None:
             if not function_policy:
                 render_model_comparison(models, configured_max_new_tokens=max_new_tokens)
                 render_speed_comparison(models)
-            if model.get("decision_policy") == "function_v2":
+            if model.get("decision_policy") == "function_v3":
+                st.caption("같은 의무를 다르게 표현한 문장과 동등한 시간 조건을 추가 검토합니다. 두 문장의 실제 조건 차이를 순서를 바꿔 확인하므로 이전 분석보다 시간이 더 걸립니다.")
+            elif model.get("decision_policy") == "function_v2":
                 st.caption("기능·조건을 비교한 뒤 문장 순서를 바꿔 의미상 중복과 명시적인 업무 연결을 추가 검토합니다. 기존 개선 분석보다 시간이 더 걸립니다.")
             elif function_policy:
                 st.caption("구체적인 기능과 조건의 비교 근거를 먼저 생성한 뒤 관계를 판정합니다. 같은 보안·운영 분야라는 이유만으로 묶지 않도록 기준과 예시를 보강했습니다. 기존 빠른 판정보다 시간이 더 걸립니다.")

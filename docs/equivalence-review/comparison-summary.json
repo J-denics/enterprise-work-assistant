@@ -1,0 +1,5738 @@
+{
+  "date": "2026-12-08",
+  "candidate": {
+    "document": {
+      "before": {
+        "total": 15,
+        "correct": 14,
+        "errors": 0,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.5555555555555555,
+        "per_class": {
+          "중복": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "유사·관련": {
+            "support": 1,
+            "correct": 1,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 13,
+            "correct": 13,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DOC-000001",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "document": {
+            "total": 15,
+            "correct": 14,
+            "errors": 0,
+            "accuracy": 0.9333333333333333,
+            "macro_f1": 0.5555555555555555,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "무관": {
+                "support": 13,
+                "correct": 13,
+                "f1": 1.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "DOC-000001",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 15,
+        "correct": 15,
+        "errors": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "중복": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          },
+          "유사·관련": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          },
+          "무관": {
+            "support": 13,
+            "correct": 13,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [],
+        "by_category": {
+          "document": {
+            "total": 15,
+            "correct": 15,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 13,
+                "correct": 13,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 60.377,
+      "review_failures": 1,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "DOC-000001",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": []
+    },
+    "known_regressions": {
+      "before": {
+        "total": 28,
+        "correct": 25,
+        "errors": 0,
+        "accuracy": 0.8928571428571429,
+        "macro_f1": 0.8875661375661376,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 6,
+            "f1": 0.8571428571428571
+          },
+          "유사·관련": {
+            "support": 11,
+            "correct": 11,
+            "f1": 0.9166666666666666
+          },
+          "무관": {
+            "support": 9,
+            "correct": 8,
+            "f1": 0.8888888888888888
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-16",
+            "expected": "무관",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "previously_seen": {
+            "total": 28,
+            "correct": 25,
+            "errors": 0,
+            "accuracy": 0.8928571428571429,
+            "macro_f1": 0.8875661375661376,
+            "per_class": {
+              "중복": {
+                "support": 8,
+                "correct": 6,
+                "f1": 0.8571428571428571
+              },
+              "유사·관련": {
+                "support": 11,
+                "correct": 11,
+                "f1": 0.9166666666666666
+              },
+              "무관": {
+                "support": 9,
+                "correct": 8,
+                "f1": 0.8888888888888888
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "DEV-01",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              },
+              {
+                "case_id": "VAL-01",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "VAL-16",
+                "expected": "무관",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 28,
+        "correct": 27,
+        "errors": 0,
+        "accuracy": 0.9642857142857143,
+        "macro_f1": 0.9658994032395567,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 8,
+            "f1": 1.0
+          },
+          "유사·관련": {
+            "support": 11,
+            "correct": 11,
+            "f1": 0.9565217391304348
+          },
+          "무관": {
+            "support": 9,
+            "correct": 8,
+            "f1": 0.9411764705882353
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "VAL-16",
+            "expected": "무관",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "previously_seen": {
+            "total": 28,
+            "correct": 27,
+            "errors": 0,
+            "accuracy": 0.9642857142857143,
+            "macro_f1": 0.9658994032395567,
+            "per_class": {
+              "중복": {
+                "support": 8,
+                "correct": 8,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 11,
+                "correct": 11,
+                "f1": 0.9565217391304348
+              },
+              "무관": {
+                "support": 9,
+                "correct": 8,
+                "f1": 0.9411764705882353
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "VAL-16",
+                "expected": "무관",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 122.965,
+      "review_failures": 1,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "DEV-01",
+          "before": "무관",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "VAL-01",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": []
+    },
+    "previous_validation": {
+      "before": {
+        "total": 24,
+        "correct": 21,
+        "errors": 0,
+        "accuracy": 0.875,
+        "macro_f1": 0.8772875816993464,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.9333333333333333
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.8235294117647058
+          },
+          "무관": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.875
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "NEW-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "NEW-09",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "NEW-24",
+            "expected": "무관",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "condition_difference": {
+            "total": 4,
+            "correct": 3,
+            "errors": 0,
+            "accuracy": 0.75,
+            "macro_f1": 0.2857142857142857,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 3,
+                "f1": 0.8571428571428571
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-09",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "direct_link": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 8,
+            "correct": 7,
+            "errors": 0,
+            "accuracy": 0.875,
+            "macro_f1": 0.3111111111111111,
+            "per_class": {
+              "중복": {
+                "support": 8,
+                "correct": 7,
+                "f1": 0.9333333333333333
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "independent": {
+            "total": 8,
+            "correct": 7,
+            "errors": 0,
+            "accuracy": 0.875,
+            "macro_f1": 0.3111111111111111,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 8,
+                "correct": 7,
+                "f1": 0.9333333333333333
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-24",
+                "expected": "무관",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 24,
+        "correct": 22,
+        "errors": 0,
+        "accuracy": 0.9166666666666666,
+        "macro_f1": 0.9166666666666666,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 8,
+            "f1": 1.0
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.875
+          },
+          "무관": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.875
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "NEW-09",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "NEW-24",
+            "expected": "무관",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "condition_difference": {
+            "total": 4,
+            "correct": 3,
+            "errors": 0,
+            "accuracy": 0.75,
+            "macro_f1": 0.2857142857142857,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 3,
+                "f1": 0.8571428571428571
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-09",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "direct_link": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 8,
+            "correct": 8,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 8,
+                "correct": 8,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "independent": {
+            "total": 8,
+            "correct": 7,
+            "errors": 0,
+            "accuracy": 0.875,
+            "macro_f1": 0.3111111111111111,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 8,
+                "correct": 7,
+                "f1": 0.9333333333333333
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-24",
+                "expected": "무관",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 105.937,
+      "review_failures": 1,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "NEW-06",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": []
+    },
+    "new_validation": {
+      "before": {
+        "total": 24,
+        "correct": 17,
+        "errors": 0,
+        "accuracy": 0.7083333333333334,
+        "macro_f1": 0.7222222222222222,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 6,
+            "f1": 0.6666666666666666
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.7
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.8
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-04",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-05",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-09",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-04",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-05",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-09",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "after": {
+        "total": 24,
+        "correct": 19,
+        "errors": 0,
+        "accuracy": 0.7916666666666666,
+        "macro_f1": 0.7893939393939394,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 9,
+            "f1": 0.8181818181818182
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 6,
+            "f1": 0.75
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.8
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-17",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-17",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 3,
+            "errors": 0,
+            "accuracy": 0.75,
+            "macro_f1": 0.2857142857142857,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 3,
+                "f1": 0.8571428571428571
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 137.745,
+      "review_failures": 1,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "V3-04",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-05",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-09",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-17",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "유사·관련"
+        }
+      ],
+      "regressed": [
+        "V3-17"
+      ],
+      "calendar_kept": []
+    },
+    "new_validation_reversed": {
+      "before": {
+        "total": 24,
+        "correct": 18,
+        "errors": 0,
+        "accuracy": 0.75,
+        "macro_f1": 0.7472975367712209,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 7,
+            "f1": 0.7368421052631579
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.7777777777777778
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.7272727272727273
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-04",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-05",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-04",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-05",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "after": {
+        "total": 24,
+        "correct": 19,
+        "errors": 0,
+        "accuracy": 0.7916666666666666,
+        "macro_f1": 0.7893939393939394,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 9,
+            "f1": 0.8181818181818182
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 6,
+            "f1": 0.75
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.8
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-17",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-17",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 3,
+            "errors": 0,
+            "accuracy": 0.75,
+            "macro_f1": 0.2857142857142857,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 3,
+                "f1": 0.8571428571428571
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 133.749,
+      "review_failures": 0,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "V3-04",
+          "before": "무관",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-05",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-17",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "유사·관련"
+        }
+      ],
+      "regressed": [
+        "V3-17"
+      ],
+      "calendar_kept": []
+    },
+    "targets_single_reversed": {
+      "before": {
+        "total": 6,
+        "correct": 3,
+        "errors": 0,
+        "accuracy": 0.5,
+        "macro_f1": 0.35555555555555557,
+        "per_class": {
+          "중복": {
+            "support": 4,
+            "correct": 1,
+            "f1": 0.4
+          },
+          "유사·관련": {
+            "support": 2,
+            "correct": 2,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 0,
+            "correct": 0,
+            "f1": 0.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "NEW-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "document": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "previously_seen": {
+            "total": 4,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.26666666666666666,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.8
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "DEV-01",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              },
+              {
+                "case_id": "VAL-01",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 6,
+        "correct": 6,
+        "errors": 0,
+        "accuracy": 1.0,
+        "macro_f1": 0.6666666666666666,
+        "per_class": {
+          "중복": {
+            "support": 4,
+            "correct": 4,
+            "f1": 1.0
+          },
+          "유사·관련": {
+            "support": 2,
+            "correct": 2,
+            "f1": 1.0
+          },
+          "무관": {
+            "support": 0,
+            "correct": 0,
+            "f1": 0.0
+          }
+        },
+        "incorrect": [],
+        "by_category": {
+          "document": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "previously_seen": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.6666666666666666,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 87.302,
+      "review_failures": 1,
+      "batch_size": 1,
+      "changed": [
+        {
+          "case_id": "DEV-01",
+          "before": "무관",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "VAL-01",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "NEW-06",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": []
+    }
+  },
+  "calendar_guard": {
+    "new_validation": {
+      "before": {
+        "total": 24,
+        "correct": 17,
+        "errors": 0,
+        "accuracy": 0.7083333333333334,
+        "macro_f1": 0.7222222222222222,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 6,
+            "f1": 0.6666666666666666
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.7
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.8
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-04",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-05",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-09",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-04",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-05",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-09",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "after": {
+        "total": 24,
+        "correct": 20,
+        "errors": 0,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.8268907563025211,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 9,
+            "f1": 0.8571428571428571
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.8235294117647058
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.8
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 3,
+            "errors": 0,
+            "accuracy": 0.75,
+            "macro_f1": 0.2857142857142857,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 3,
+                "f1": 0.8571428571428571
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 127.081,
+      "review_failures": 1,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "V3-04",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-05",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-09",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": [
+        "V3-17"
+      ]
+    },
+    "new_validation_reversed": {
+      "before": {
+        "total": 24,
+        "correct": 18,
+        "errors": 0,
+        "accuracy": 0.75,
+        "macro_f1": 0.7472975367712209,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 7,
+            "f1": 0.7368421052631579
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.7777777777777778
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.7272727272727273
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-04",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-05",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-04",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-05",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "after": {
+        "total": 24,
+        "correct": 20,
+        "errors": 0,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.8268907563025211,
+        "per_class": {
+          "중복": {
+            "support": 12,
+            "correct": 9,
+            "f1": 0.8571428571428571
+          },
+          "유사·관련": {
+            "support": 8,
+            "correct": 7,
+            "f1": 0.8235294117647058
+          },
+          "무관": {
+            "support": 4,
+            "correct": 4,
+            "f1": 0.8
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "V3-03",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-12",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "V3-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "additional_action": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "calendar_condition": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_auth": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "different_clock": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-15",
+                "expected": "유사·관련",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "different_scope": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "direct_link": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_auth": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_bound": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalent_clock": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-03",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_duration": {
+            "total": 4,
+            "correct": 3,
+            "errors": 0,
+            "accuracy": 0.75,
+            "macro_f1": 0.2857142857142857,
+            "per_class": {
+              "중복": {
+                "support": 4,
+                "correct": 3,
+                "f1": 0.8571428571428571
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_method": {
+            "total": 2,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.2222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "V3-12",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "equivalent_wording": {
+            "total": 2,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "independent": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 4,
+                "correct": 4,
+                "f1": 1.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 127.227,
+      "review_failures": 0,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "V3-04",
+          "before": "무관",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "V3-05",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": [
+        "V3-17"
+      ]
+    },
+    "targets_single_reversed": {
+      "before": {
+        "total": 6,
+        "correct": 3,
+        "errors": 0,
+        "accuracy": 0.5,
+        "macro_f1": 0.35555555555555557,
+        "per_class": {
+          "중복": {
+            "support": 4,
+            "correct": 1,
+            "f1": 0.4
+          },
+          "유사·관련": {
+            "support": 2,
+            "correct": 2,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 0,
+            "correct": 0,
+            "f1": 0.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "NEW-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "document": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "previously_seen": {
+            "total": 4,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.26666666666666666,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.8
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "DEV-01",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              },
+              {
+                "case_id": "VAL-01",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 6,
+        "correct": 6,
+        "errors": 0,
+        "accuracy": 1.0,
+        "macro_f1": 0.6666666666666666,
+        "per_class": {
+          "중복": {
+            "support": 4,
+            "correct": 4,
+            "f1": 1.0
+          },
+          "유사·관련": {
+            "support": 2,
+            "correct": 2,
+            "f1": 1.0
+          },
+          "무관": {
+            "support": 0,
+            "correct": 0,
+            "f1": 0.0
+          }
+        },
+        "incorrect": [],
+        "by_category": {
+          "document": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "previously_seen": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.6666666666666666,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 94.353,
+      "review_failures": 1,
+      "batch_size": 1,
+      "changed": [
+        {
+          "case_id": "DEV-01",
+          "before": "무관",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "VAL-01",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "NEW-06",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": []
+    },
+    "guard_validation": {
+      "before": {
+        "total": 12,
+        "correct": 8,
+        "errors": 0,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.7555555555555555,
+        "per_class": {
+          "중복": {
+            "support": 5,
+            "correct": 3,
+            "f1": 0.6
+          },
+          "유사·관련": {
+            "support": 6,
+            "correct": 4,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "G-03",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-04",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-07",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-08",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "boundary_and_equivalence": {
+            "total": 6,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.7222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 3,
+                "correct": 1,
+                "f1": 0.5
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "무관": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-07",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "G-08",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "business_day": {
+            "total": 6,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.4444444444444444,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-03",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              },
+              {
+                "case_id": "G-04",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 12,
+        "correct": 8,
+        "errors": 0,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.7555555555555555,
+        "per_class": {
+          "중복": {
+            "support": 5,
+            "correct": 4,
+            "f1": 0.6666666666666666
+          },
+          "유사·관련": {
+            "support": 6,
+            "correct": 3,
+            "f1": 0.6
+          },
+          "무관": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "G-03",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-04",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-08",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-09",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "boundary_and_equivalence": {
+            "total": 6,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.7222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 3,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 1,
+                "f1": 0.5
+              },
+              "무관": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-08",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "G-09",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              }
+            ]
+          },
+          "business_day": {
+            "total": 6,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.4444444444444444,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-03",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              },
+              {
+                "case_id": "G-04",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 53.935,
+      "review_failures": 0,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "G-07",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "G-09",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "유사·관련"
+        }
+      ],
+      "regressed": [
+        "G-09"
+      ],
+      "calendar_kept": [
+        "G-01",
+        "G-02"
+      ]
+    }
+  },
+  "final": {
+    "targets_single_reversed": {
+      "before": {
+        "total": 6,
+        "correct": 3,
+        "errors": 0,
+        "accuracy": 0.5,
+        "macro_f1": 0.35555555555555557,
+        "per_class": {
+          "중복": {
+            "support": 4,
+            "correct": 1,
+            "f1": 0.4
+          },
+          "유사·관련": {
+            "support": 2,
+            "correct": 2,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 0,
+            "correct": 0,
+            "f1": 0.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "NEW-06",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "document": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 1,
+            "correct": 0,
+            "errors": 0,
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "NEW-06",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "previously_seen": {
+            "total": 4,
+            "correct": 2,
+            "errors": 0,
+            "accuracy": 0.5,
+            "macro_f1": 0.26666666666666666,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.8
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "DEV-01",
+                "expected": "중복",
+                "predicted": "무관",
+                "status": "ok"
+              },
+              {
+                "case_id": "VAL-01",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 6,
+        "correct": 6,
+        "errors": 0,
+        "accuracy": 1.0,
+        "macro_f1": 0.6666666666666666,
+        "per_class": {
+          "중복": {
+            "support": 4,
+            "correct": 4,
+            "f1": 1.0
+          },
+          "유사·관련": {
+            "support": 2,
+            "correct": 2,
+            "f1": 1.0
+          },
+          "무관": {
+            "support": 0,
+            "correct": 0,
+            "f1": 0.0
+          }
+        },
+        "incorrect": [],
+        "by_category": {
+          "document": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "equivalence": {
+            "total": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.3333333333333333,
+            "per_class": {
+              "중복": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          },
+          "previously_seen": {
+            "total": 4,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 1.0,
+            "macro_f1": 0.6666666666666666,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": []
+          }
+        }
+      },
+      "seconds": 87.383,
+      "review_failures": 1,
+      "batch_size": 1,
+      "changed": [
+        {
+          "case_id": "DEV-01",
+          "before": "무관",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "VAL-01",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        },
+        {
+          "case_id": "NEW-06",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": []
+    },
+    "guard_validation": {
+      "before": {
+        "total": 12,
+        "correct": 8,
+        "errors": 0,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.7555555555555555,
+        "per_class": {
+          "중복": {
+            "support": 5,
+            "correct": 3,
+            "f1": 0.6
+          },
+          "유사·관련": {
+            "support": 6,
+            "correct": 4,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "G-03",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-04",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-07",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-08",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "boundary_and_equivalence": {
+            "total": 6,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.7222222222222222,
+            "per_class": {
+              "중복": {
+                "support": 3,
+                "correct": 1,
+                "f1": 0.5
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "무관": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-07",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              },
+              {
+                "case_id": "G-08",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "business_day": {
+            "total": 6,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.4444444444444444,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-03",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              },
+              {
+                "case_id": "G-04",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "total": 12,
+        "correct": 9,
+        "errors": 0,
+        "accuracy": 0.75,
+        "macro_f1": 0.8181818181818182,
+        "per_class": {
+          "중복": {
+            "support": 5,
+            "correct": 4,
+            "f1": 0.7272727272727273
+          },
+          "유사·관련": {
+            "support": 6,
+            "correct": 4,
+            "f1": 0.7272727272727273
+          },
+          "무관": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "G-03",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-04",
+            "expected": "유사·관련",
+            "predicted": "중복",
+            "status": "ok"
+          },
+          {
+            "case_id": "G-08",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "by_category": {
+          "boundary_and_equivalence": {
+            "total": 6,
+            "correct": 5,
+            "errors": 0,
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8666666666666667,
+            "per_class": {
+              "중복": {
+                "support": 3,
+                "correct": 2,
+                "f1": 0.8
+              },
+              "유사·관련": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.8
+              },
+              "무관": {
+                "support": 1,
+                "correct": 1,
+                "f1": 1.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-08",
+                "expected": "중복",
+                "predicted": "유사·관련",
+                "status": "ok"
+              }
+            ]
+          },
+          "business_day": {
+            "total": 6,
+            "correct": 4,
+            "errors": 0,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.4444444444444444,
+            "per_class": {
+              "중복": {
+                "support": 2,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "유사·관련": {
+                "support": 4,
+                "correct": 2,
+                "f1": 0.6666666666666666
+              },
+              "무관": {
+                "support": 0,
+                "correct": 0,
+                "f1": 0.0
+              }
+            },
+            "incorrect": [
+              {
+                "case_id": "G-03",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              },
+              {
+                "case_id": "G-04",
+                "expected": "유사·관련",
+                "predicted": "중복",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 50.893,
+      "review_failures": 0,
+      "batch_size": 4,
+      "changed": [
+        {
+          "case_id": "G-07",
+          "before": "유사·관련",
+          "after": "중복",
+          "expected": "중복"
+        }
+      ],
+      "regressed": [],
+      "calendar_kept": [
+        "G-01",
+        "G-02"
+      ]
+    }
+  },
+  "browser_stats": {
+    "requirement_count": 6,
+    "pair_count": 15,
+    "successful_pairs": 15,
+    "failed_pairs": 0,
+    "group_count": 4,
+    "pair_inference_seconds": 64.632,
+    "grouping_seconds": 0.0,
+    "summary_seconds": 2.739,
+    "elapsed_seconds": 67.372
+  },
+  "browser_policy": "function_v3",
+  "annotation_status": "assistant_authored_synthetic_pending_human_review",
+  "calendar_guard_order_differences": [
+    {
+      "case_id": "V3-03",
+      "forward": "유사·관련",
+      "reverse": "무관"
+    },
+    {
+      "case_id": "V3-12",
+      "forward": "무관",
+      "reverse": "유사·관련"
+    }
+  ]
+}

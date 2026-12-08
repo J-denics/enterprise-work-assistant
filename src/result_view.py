@@ -86,6 +86,14 @@ def render_pair_detail(pair: dict, requirements: dict) -> None:
         st.text(pair.get("pred_diff_conditions") or "저장된 설명이 없습니다.")
         if pair.get("decision_source") == "bidirectional_equivalent":
             st.caption("문장 순서를 바꾼 비교에서도 같은 의무·조건으로 판정해 조건 차이를 ‘없음’으로 표시했습니다.")
+        if pair.get("decision_source") == "counterexample_equivalent":
+            st.caption("두 순서 모두에서 같은 의무이며 실제 조건 차이가 없다고 판단했습니다. 원문과 시간 표현의 비교용 변환 내역은 결과 JSON에 보존됩니다.")
+        if pair.get("equivalence_review", {}).get("status") == "failed_kept_v2":
+            st.warning("동등성 추가 검토에 실패해 이전 의미·업무 흐름 판정을 유지했습니다. 상세 오류는 결과 JSON에서 확인할 수 있습니다.")
+        if pair.get("equivalence_review", {}).get("status") == "calendar_context_kept_v2":
+            st.caption("영업일·근무일은 달력 조건이 필요하므로 추가 중복 확정을 생략하고 이전 의미·업무 흐름 판정을 유지했습니다.")
+        if pair.get("equivalence_review", {}).get("status") == "time_anchor_kept_v2":
+            st.caption("명시된 시간 기준 표현이 달라 추가 중복 확정을 생략하고 이전 의미·업무 흐름 판정을 유지했습니다.")
         if pair.get("semantic_review", {}).get("status") == "failed_kept_primary":
             st.warning("추가 검토에 실패해 1차 판정을 유지했습니다. 상세 오류는 결과 JSON에서 확인할 수 있습니다.")
         if pair.get("decision_evidence_order") == "reverse":

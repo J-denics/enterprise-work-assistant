@@ -18,6 +18,8 @@ from tempfile import TemporaryDirectory
 
 from src.decision_policy import POLICIES, FULL_COMPARISON_POLICIES, apply_policy, policy_hash
 from src.semantic_policy import RELATION_LABELS
+from src.time_normalization import (normalize_time, contains_business_days, different_explicit_time_anchors,
+                                    VERSION as TIME_NORMALIZATION_VERSION)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = "Qwen/Qwen3-1.7B"
@@ -212,6 +214,21 @@ def parse_prediction(text: str) -> dict[str, str]:
     }
 
 
+def parse_equivalence_prediction(text: str) -> dict:
+    value = json.loads(text, object_pairs_hook=_unique_keys)
+    if not isinstance(value, dict) or set(value) != {"reason", "same_obligation", "differences"}:
+        raise ValueError("동등성 검토에는 reason, same_obligation, differences가 필요합니다.")
+    if type(value["same_obligation"]) is not bool or not isinstance(value["reason"], str) or not value["reason"].strip():
+        raise ValueError("동등성 검토의 근거 또는 의무 판정 형식이 잘못되었습니다.")
+    differences = value["differences"]
+    if not isinstance(differences, list) or any(not isinstance(item, str) or not item.strip() for item in differences):
+        raise ValueError("조건 차이는 비어 있지 않은 문자열의 배열이어야 합니다.")
+    equivalent = value["same_obligation"] and not differences
+    # A failed equivalence hypothesis does not assign a relationship label.
+    return {"pred_label": "중복" if equivalent else "", "pred_reason": value["reason"],
+            "pred_diff_conditions": " / ".join(differences) or "없음", "equivalent": equivalent, **value}
+
+
 def parse_semantic_prediction(text: str) -> dict[str, str]:
     """Map a model-selected relationship kind; never infer labels from keywords."""
     try:
@@ -370,7 +387,7 @@ class RequirementClassifier:
                 "do_sample": False, "response_format": "full_json", "reason_before_label": True,
                 "max_new_tokens": self.config.max_new_tokens, "early_label_stopping": False,
             }
-            if self.config.decision_policy == "function_v2":
+            if self.config.decision_policy in ("function_v2", "function_v3"):
                 self.metadata["relation_generation"].update(
                     response_format="reviewed_json", reason_before_relation_kind=True,
                     label_source="primary_v1_with_bidirectional_review",
@@ -378,6 +395,12 @@ class RequirementClassifier:
                     duplicate_rule="both_reviews_equivalent",
                     direct_link_rule="either_review_direct_link",
                     malformed_review="keep_primary_and_record_failure")
+            if self.config.decision_policy == "function_v3":
+                self.metadata["relation_generation"].update(
+                    label_source="v2_with_counterexample_equivalence_review", max_generation_passes=5,
+                    equivalence_review_batch_size=1, equivalence_rule="both_valid_same_obligation_empty_differences",
+                    normalization_version=TIME_NORMALIZATION_VERSION, normalization_scope="equivalence_comparison_only",
+                    malformed_equivalence_review="keep_v2_and_record_failure")
 
     def _messages(self, pair: dict, policy: str | None = None) -> list[dict]:
         return apply_policy(build_messages(pair), policy or self.config.decision_policy)
@@ -581,8 +604,72 @@ class RequirementClassifier:
         return records
 
     def _predict_batch(self, pairs: list[dict]) -> list[dict]:
-        if self.config.decision_policy != "function_v2":
-            return self._generate_batch(pairs, self.config.decision_policy)
+        if self.config.decision_policy == "function_v3":
+            return self._predict_equivalence_batch(pairs)
+        if self.config.decision_policy == "function_v2":
+            return self._predict_semantic_batch(pairs)
+        return self._generate_batch(pairs, self.config.decision_policy)
+
+    def _predict_equivalence_batch(self, pairs: list[dict]) -> list[dict]:
+        started = time.perf_counter()
+        rows = self._predict_semantic_batch(pairs)
+        snapshot_keys = ("pred_label", "pred_reason", "pred_diff_conditions", "status", "error", "raw_response",
+                         "decision_source", "decision_evidence_order", "diff_conditions_source", "response_format",
+                         "input_tokens", "output_tokens", "batch_elapsed_seconds")
+        for pair, row in zip(pairs, rows, strict=True):
+            review = {"v2_prediction": {key: row[key] for key in snapshot_keys if key in row}}
+            row["equivalence_review"] = review
+            semantic = row.get("semantic_review", {})
+            if row["status"] != "ok":
+                review["status"] = "primary_failed"
+                continue
+            if row["pred_label"] == "중복":
+                review["status"] = "already_duplicate"
+                continue
+            if any(contains_business_days(pair[f"req_{side}_text"]) for side in ("a", "b")):
+                review["status"] = "calendar_context_kept_v2"
+                continue
+            if different_explicit_time_anchors(pair["req_a_text"], pair["req_b_text"]):
+                review["status"] = "time_anchor_kept_v2"
+                continue
+            if semantic.get("status") != "complete" or not any(
+                    semantic.get(direction, {}).get("relation_kind") in {"equivalent", "overlap", "direct_link"}
+                    for direction in ("forward", "reverse")):
+                review["status"] = "not_candidate"
+                continue
+            reverse = dict(pair)
+            for key in ("id", "text", *SOURCE_FIELDS):
+                for a, b in (("a", "b"), ("b", "a")):
+                    if f"req_{b}_{key}" in pair:
+                        reverse[f"req_{a}_{key}"] = pair[f"req_{b}_{key}"]
+                    else:
+                        reverse.pop(f"req_{a}_{key}", None)
+            for direction, input_pair in (("forward", pair), ("reverse", reverse)):
+                stage = self._generate_batch([input_pair], "function_v3")[0]
+                review[direction] = {key: value for key, value in stage.items() if not key.startswith("req_")}
+                review[direction].update(req_a_id=input_pair["req_a_id"], req_b_id=input_pair["req_b_id"],
+                                         normalized_a=normalize_time(input_pair["req_a_text"]),
+                                         normalized_b=normalize_time(input_pair["req_b_text"]))
+                for key in ("input_tokens", "output_tokens"):
+                    row[key] = row.get(key, 0) + stage.get(key, 0)
+                if stage["status"] != "ok":
+                    review["status"] = "failed_kept_v2"
+                    break
+                if not stage["equivalent"]:
+                    review["status"] = "not_equivalent" if direction == "forward" else "disagreed"
+                    break
+            else:
+                forward = review["forward"]
+                row.update(pred_label="중복", pred_reason=forward["pred_reason"], pred_diff_conditions="없음",
+                           raw_response=forward["raw_response"], decision_source="counterexample_equivalent",
+                           decision_evidence_order="forward", diff_conditions_source="equivalence_decision")
+                review["status"] = "confirmed"
+        elapsed = round(time.perf_counter() - started, 3)
+        for row in rows:
+            row["batch_elapsed_seconds"] = elapsed
+        return rows
+
+    def _predict_semantic_batch(self, pairs: list[dict]) -> list[dict]:
         started = time.perf_counter()
         primary = self._generate_batch(pairs, "function_v1")
         valid = [i for i, row in enumerate(primary) if row["status"] == "ok"]
@@ -674,7 +761,8 @@ class RequirementClassifier:
                     try:
                         if len(tokens) >= self.config.max_new_tokens and tokens[-1] not in eos_ids:
                             raise ValueError("출력이 토큰 상한에 도달했습니다. 출력 토큰 제한을 늘려주세요.")
-                        parser = parse_semantic_prediction if policy == "function_v2" else parse_prediction
+                        parser = {"function_v2": parse_semantic_prediction,
+                                  "function_v3": parse_equivalence_prediction}.get(policy, parse_prediction)
                         row.update(parser(row["raw_response"]), status="ok")
                     except ValueError as error:
                         row["error"] = str(error)

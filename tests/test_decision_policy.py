@@ -34,7 +34,7 @@ class DecisionPolicyTests(unittest.TestCase):
     def test_quality_mode_does_not_stop_before_reason_or_use_sampled_single_pair(self):
         classifier = object.__new__(inference.RequirementClassifier)
         pair = self.pair()
-        for policy in ("function_v1", "function_v2"):
+        for policy in ("function_v1", "function_v2", "function_v3"):
             classifier.config = inference.InferenceConfig(decision_policy=policy)
             with self.subTest(policy=policy), patch.object(classifier, "predict_pairs", return_value=[{"complete": True}]) as full:
                 self.assertEqual(classifier.predict_relations([pair], batch_size=2), [{"complete": True}])
@@ -74,7 +74,7 @@ class DecisionPolicyTests(unittest.TestCase):
                     patch.object(app, "load_classifier", return_value=classifier), \
                     patch.object(app, "render_model_comparison") as old_scores:
                 at = AppTest.from_string("from src.app import main\nmain()", default_timeout=15).run()
-                self.assertEqual(at.selectbox(key="analysis_model_choice").value, "semantic")
+                self.assertEqual(at.selectbox(key="analysis_model_choice").value, "equivalence")
                 old_scores.assert_not_called()
                 at.file_uploader[0].set_value(("example.pdf", b"content", "application/pdf")).run()
                 at.button[0].click().run()

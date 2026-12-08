@@ -139,6 +139,9 @@ def analyze_requirements(requirements: list[dict], classifier, progress_callback
     review_failed = sum(row.get("semantic_review", {}).get("status") == "failed_kept_primary" for row in records)
     if review_failed:
         warnings.append(f"{review_failed}개 쌍의 추가 검토에 실패해 1차 판정을 유지했습니다. 해당 결과는 양방향 검토를 완료한 판정이 아닙니다.")
+    equivalence_failed = sum(row.get("equivalence_review", {}).get("status") == "failed_kept_v2" for row in records)
+    if equivalence_failed:
+        warnings.append(f"{equivalence_failed}개 쌍의 동등성 추가 검토에 실패해 이전 의미·업무 흐름 판정을 유지했습니다. 해당 결과는 동등성 확인을 완료한 판정이 아닙니다.")
     grouping_started = time.perf_counter()
     clusters = build_groups(rows, records)
     grouping_seconds = time.perf_counter() - grouping_started

@@ -130,6 +130,19 @@ class ResultReviewTests(unittest.TestCase):
         self.assertEqual(at.columns[0].text[0].value, self.rows["R2"]["req_text"])
         self.assertEqual(at.columns[1].text[0].value, self.rows["R1"]["req_text"])
 
+    def test_equivalence_failure_is_visible_without_hiding_sources(self):
+        pair = self.result["pair_results"][0]
+        pair.update(pred_reason="기존 근거", pred_diff_conditions="기존 차이", explanation_status="generated",
+                    equivalence_review={"status": "failed_kept_v2"})
+        at = AppTest.from_string("import streamlit as st\nfrom src.result_view import render_pair_detail\n"
+                                "render_pair_detail(st.session_state['pair'], st.session_state['rows'])")
+        at.session_state["pair"], at.session_state["rows"] = pair, self.rows
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("동등성 추가 검토에 실패" in item.value for item in at.warning))
+        self.assertEqual(at.columns[0].text[0].value, self.rows["R1"]["req_text"])
+        self.assertEqual(at.columns[1].text[0].value, self.rows["R2"]["req_text"])
+
 
 if __name__ == "__main__":
     unittest.main()

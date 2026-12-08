@@ -32,6 +32,14 @@ class Classifier:
 
 
 class DocumentAnalysisTests(unittest.TestCase):
+    def test_equivalence_failure_keeps_valid_relation_but_warns(self):
+        def predict(pairs, batch_size):
+            return [{**Classifier().predict_pair(p), "equivalence_review": {"status": "failed_kept_v2"}} for p in pairs]
+        report = analyze_requirements(requirements(), SimpleNamespace(predict_pairs=predict), detailed_pairs=True)
+        self.assertEqual(report["stats"]["failed_pairs"], 0)
+        self.assertEqual(report["pair_results"][0]["pred_label"], "유사·관련")
+        self.assertTrue(any("3개 쌍의 동등성 추가 검토에 실패" in warning for warning in report["warnings"]))
+
     def test_fast_relation_mode_preserves_groups_conditions_and_explicit_explanation_state(self):
         calls = []
 
