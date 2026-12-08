@@ -69,6 +69,9 @@ def available_models() -> dict[str, dict]:
         if info is not None:
             models[key] = {"label": label, "adapter": adapter, "training": info}
     models["base"] = {"label": BASE_MODEL_LABEL, "adapter": None, "training": None}
+    if "latest" in models:
+        models = {"functional": {**models["latest"], "label": "기능·조건 중심 분석 (개선)",
+                                  "decision_policy": "function_v1"}, **models}
     return models
 
 
@@ -279,6 +282,7 @@ class _ModelSlot:
         self.adapter = None
         self.max_new_tokens = None
         self.merge_adapter = None
+        self.decision_policy = None
 
     def load(self, model_key: str, max_new_tokens: int = 384, merge_adapter: bool = True):
         from src.inference import InferenceConfig, RequirementClassifier
@@ -287,11 +291,14 @@ class _ModelSlot:
             raise ValueError("응답 최대 토큰은 1 이상의 정수여야 합니다.")
         if type(merge_adapter) is not bool:
             raise ValueError("Adapter 병합 설정은 참 또는 거짓이어야 합니다.")
-        adapter = selected_model(model_key)["adapter"]
+        selection = selected_model(model_key)
+        adapter = selection["adapter"]
+        decision_policy = selection.get("decision_policy", "legacy")
         merge_adapter = merge_adapter and adapter is not None
         with self.lock:
             if (self.classifier is not None and self.adapter == adapter
                     and self.max_new_tokens == max_new_tokens and self.merge_adapter == merge_adapter
+                    and self.decision_policy == decision_policy
                     and getattr(self.classifier, "is_usable", True)):
                 return self.classifier
             # 새 모델을 먼저 로딩하면 두 모델이 동시에 GPU 메모리를 점유하게 됩니다.
@@ -299,16 +306,18 @@ class _ModelSlot:
             self.adapter = None
             self.max_new_tokens = None
             self.merge_adapter = None
+            self.decision_policy = None
             gc.collect()
             torch = sys.modules.get("torch")
             if torch is not None and torch.cuda.is_available():
                 torch.cuda.empty_cache()
             self.classifier = RequirementClassifier(InferenceConfig(
                 adapter=adapter, local_files_only=True, max_new_tokens=max_new_tokens,
-                merge_adapter=merge_adapter, cache_dir=MODEL_CACHE))
+                merge_adapter=merge_adapter, cache_dir=MODEL_CACHE, decision_policy=decision_policy))
             self.adapter = adapter
             self.max_new_tokens = max_new_tokens
             self.merge_adapter = merge_adapter
+            self.decision_policy = decision_policy
             return self.classifier
 
 
@@ -436,15 +445,20 @@ def main() -> None:
                                      format_func=lambda key: models[key]["label"], on_change=clear_analysis)
             model = models[model_key]
             model_label = model["label"]
+            function_policy = model.get("decision_policy") == "function_v1"
             if model["training"] is not None:
                 counts = model["training"]["split_counts"]
                 st.caption(f"{model_label} · 학습 {counts['train']}쌍 / 검증 {counts['val']}쌍 / 평가 {counts['test']}쌍")
                 if model_key == "previous":
                     st.caption("이 모델은 수정 전 라벨로 학습한 비교용 버전입니다.")
             with st.expander("처리 설정"):
-                detailed_pairs = st.checkbox("쌍별 상세 설명 생성", value=False, key="analysis_detailed_pairs",
-                                             on_change=clear_analysis,
-                                             help="기본 분석은 관계 판정 후 그룹 요약과 원문별 조건을 제공합니다. 이 옵션을 켜면 모든 쌍의 상세 근거·차이점도 생성해 JSON에 저장하므로 더 오래 걸립니다.")
+                if function_policy:
+                    detailed_pairs = True
+                    st.caption("개선 분석은 기능·조건의 비교 근거를 먼저 생성하므로 쌍별 설명을 항상 제공합니다.")
+                else:
+                    detailed_pairs = st.checkbox("쌍별 상세 설명 생성", value=False, key="analysis_detailed_pairs",
+                                                 on_change=clear_analysis,
+                                                 help="기본 분석은 관계 판정 후 그룹 요약과 원문별 조건을 제공합니다. 이 옵션을 켜면 모든 쌍의 상세 근거·차이점도 생성해 JSON에 저장하므로 더 오래 걸립니다.")
                 merge_adapter = st.checkbox("학습 어댑터 병합 가속", value=True, key="analysis_merge_adapter",
                                             disabled=model["adapter"] is None, on_change=clear_analysis,
                                             help="학습 모델의 비교를 빠르게 실행합니다. 현재 모델은 비교 중 시스템 메모리를 약 2.6GiB 추가 사용하고 종료 후 해제합니다. 끄면 기존 방식으로 실행합니다.")
@@ -454,9 +468,12 @@ def main() -> None:
                 max_new_tokens = st.selectbox("응답 최대 토큰", [384, 768, 1024], key="analysis_max_new_tokens",
                                               on_change=clear_analysis,
                                               help="응답 길이 제한 오류가 나면 768 또는 1024로 늘려 다시 분석하세요. 처리 시간이 늘어날 수 있습니다.")
-            render_model_comparison(models, configured_max_new_tokens=max_new_tokens)
-            render_speed_comparison(models)
-            if not detailed_pairs:
+            if not function_policy:
+                render_model_comparison(models, configured_max_new_tokens=max_new_tokens)
+                render_speed_comparison(models)
+            if function_policy:
+                st.caption("구체적인 기능과 조건의 비교 근거를 먼저 생성한 뒤 관계를 판정합니다. 같은 보안·운영 분야라는 이유만으로 묶지 않도록 기준과 예시를 보강했습니다. 기존 빠른 판정보다 시간이 더 걸립니다.")
+            elif not detailed_pairs:
                 st.caption("빠른 그룹 분석: 각 쌍은 관계를 판정하고, 그룹 요약·원문·조건은 그대로 제공합니다. 쌍별 상세 설명은 기본적으로 생성하지 않으며, 관계를 확정하지 못한 쌍은 상세 방식으로 다시 처리합니다.")
             else:
                 st.caption("상세 분석: 모든 쌍의 관계와 상세 근거·차이점까지 생성해 JSON에 저장합니다.")

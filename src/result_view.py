@@ -122,7 +122,7 @@ def render_reason(group: dict, pairs: list[dict], requirements: dict) -> None:
     internal = related_pairs(group, pairs, internal=True)
     if len(group["req_ids"]) > 1:
         st.info(f"그룹 안의 모든 조합 {len(internal)}쌍이 ‘중복’ 또는 ‘유사·관련’으로 판정되어 함께 묶였습니다.")
-        st.caption("중복: 핵심 요구와 조건이 같음 · 유사·관련: 주제는 관련되지만 범위·조건이 다를 수 있음")
+        st.caption("중복: 핵심 요구와 조건이 같음 · 유사·관련: 구체적인 기능·의무가 겹치지만 범위·조건이 다를 수 있음")
     elif related_pairs(group, pairs, internal=False):
         st.info("다른 그룹의 모든 구성원과 관련된다는 조건을 충족하지 못해 단독으로 남았습니다.")
     if internal:

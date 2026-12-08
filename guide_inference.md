@@ -2,6 +2,8 @@
 
 현재 구현 범위는 환경 확인, Qwen3 기본 모델 및 학습된 Adapter 로딩, 요구사항 쌍 분류, 문서 전체 그룹화·원문 기반 요약, CSV/JSON 저장 및 화면 연결입니다. QLoRA 학습과 Adapter 추론 명령은 README의 로컬 학습 안내를 참고하세요. Adapter를 사용할 때는 `uv sync --locked --extra training --python 3.13`으로 PEFT도 설치한 뒤 `--adapter <학습실행폴더/adapter>`를 추가합니다. 화면 실행은 [화면 가이드](guide_app.md)를 참고하세요.
 
+CLI 기본 판정 정책은 기존 `legacy`입니다. 최신 Adapter에 **`--decision-policy function_v1`**을 추가하면 기능·조건 비교를 먼저 생성하는 개선 정책을 사용합니다. 이 모드는 단일 쌍도 greedy decoding으로 실행하고, 상세 JSON을 끝까지 생성합니다. `src.analysis` 문서 분석 CLI에서도 같은 옵션을 지원하며 `--detailed-pairs`를 생략해도 개선 정책은 상세 비교를 수행합니다. 정책과 입력 예시의 해시는 결과 JSON에 기록됩니다. 이전 테스트 점수를 새 정책의 성능으로 재사용하지 않으며 [전후 검증과 한계](docs/model-review/README.md)를 참고하세요.
+
 ## 1. 환경 설치
 
 프로젝트 최상위 폴더에서 실행합니다. 검증 환경은 Windows, Python 3.13.18, RTX 4070 Ti 12GB, PyTorch 2.9.1+cu128, Transformers 4.57.6입니다. 기본 모델은 `Qwen/Qwen3-1.7B`, 리비전은 `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`로 고정했습니다.

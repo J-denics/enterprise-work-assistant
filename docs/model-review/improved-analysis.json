@@ -1,0 +1,768 @@
+{
+  "schema_version": "rfp-document-v1",
+  "requirements": [
+    {
+      "req_id": "REQ-001",
+      "source_req_id": "SFR-001",
+      "doc_name": "rfp-review-demo.pdf",
+      "doc_type": "PDF",
+      "source_location": "p.1",
+      "req_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "raw_req_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "warnings": []
+    },
+    {
+      "req_id": "REQ-002",
+      "source_req_id": "SFR-002",
+      "doc_name": "rfp-review-demo.pdf",
+      "doc_type": "PDF",
+      "source_location": "p.1",
+      "req_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "raw_req_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "warnings": []
+    },
+    {
+      "req_id": "REQ-003",
+      "source_req_id": "SER-001",
+      "doc_name": "rfp-review-demo.pdf",
+      "doc_type": "PDF",
+      "source_location": "p.1",
+      "req_text": "접속 이력은 1년간 보관해야 한다.",
+      "raw_req_text": "접속 이력은 1년간 보관해야 한다.",
+      "warnings": []
+    },
+    {
+      "req_id": "REQ-004",
+      "source_req_id": "SER-002",
+      "doc_name": "rfp-review-demo.pdf",
+      "doc_type": "PDF",
+      "source_location": "p.2",
+      "req_text": "접속 이력은 3년간 보관해야 한다.",
+      "raw_req_text": "접속 이력은 3년간 보관해야 한다.",
+      "warnings": []
+    },
+    {
+      "req_id": "REQ-005",
+      "source_req_id": "COR-001",
+      "doc_name": "rfp-review-demo.pdf",
+      "doc_type": "PDF",
+      "source_location": "p.2",
+      "req_text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "raw_req_text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "warnings": []
+    },
+    {
+      "req_id": "REQ-006",
+      "source_req_id": "PMR-001",
+      "doc_name": "rfp-review-demo.pdf",
+      "doc_type": "PDF",
+      "source_location": "p.2",
+      "req_text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "raw_req_text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "warnings": []
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "GROUP-001",
+      "group_name": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "summary": "[REQ-001] 시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.\n\n[REQ-002] 사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "req_ids": [
+        "REQ-001",
+        "REQ-002"
+      ],
+      "diff_conditions": "요구사항별 보존 항목(의미상 차이는 원문 대조 필요)\n[REQ-001] 시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.\n\n[REQ-002] 사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "source_locations": [
+        "REQ-001 (SFR-001): rfp-review-demo.pdf · p.1",
+        "REQ-002 (SFR-002): rfp-review-demo.pdf · p.1"
+      ],
+      "summary_status": "model_selected",
+      "warnings": [],
+      "summary_unit_ids": [
+        "U001",
+        "U002"
+      ],
+      "evidence": [
+        {
+          "unit_id": "U001",
+          "text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+          "req_ids": [
+            "REQ-001"
+          ],
+          "sources": [
+            {
+              "req_id": "REQ-001",
+              "source_req_id": "SFR-001",
+              "doc_name": "rfp-review-demo.pdf",
+              "source_location": "p.1"
+            }
+          ]
+        },
+        {
+          "unit_id": "U002",
+          "text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+          "req_ids": [
+            "REQ-002"
+          ],
+          "sources": [
+            {
+              "req_id": "REQ-002",
+              "source_req_id": "SFR-002",
+              "doc_name": "rfp-review-demo.pdf",
+              "source_location": "p.1"
+            }
+          ]
+        }
+      ],
+      "source_unit_count": 2,
+      "retained_source_unit_count": 2
+    },
+    {
+      "group_id": "GROUP-002",
+      "group_name": "접속 이력은 1년간 보관해야 한다.",
+      "summary": "[REQ-003] 접속 이력은 1년간 보관해야 한다.\n\n[REQ-004] 접속 이력은 3년간 보관해야 한다.",
+      "req_ids": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "diff_conditions": "요구사항별 보존 항목(의미상 차이는 원문 대조 필요)\n[REQ-003] 접속 이력은 1년간 보관해야 한다.\n\n[REQ-004] 접속 이력은 3년간 보관해야 한다.",
+      "source_locations": [
+        "REQ-003 (SER-001): rfp-review-demo.pdf · p.1",
+        "REQ-004 (SER-002): rfp-review-demo.pdf · p.2"
+      ],
+      "summary_status": "model_selected",
+      "warnings": [],
+      "summary_unit_ids": [
+        "U001",
+        "U002"
+      ],
+      "evidence": [
+        {
+          "unit_id": "U001",
+          "text": "접속 이력은 1년간 보관해야 한다.",
+          "req_ids": [
+            "REQ-003"
+          ],
+          "sources": [
+            {
+              "req_id": "REQ-003",
+              "source_req_id": "SER-001",
+              "doc_name": "rfp-review-demo.pdf",
+              "source_location": "p.1"
+            }
+          ]
+        },
+        {
+          "unit_id": "U002",
+          "text": "접속 이력은 3년간 보관해야 한다.",
+          "req_ids": [
+            "REQ-004"
+          ],
+          "sources": [
+            {
+              "req_id": "REQ-004",
+              "source_req_id": "SER-002",
+              "doc_name": "rfp-review-demo.pdf",
+              "source_location": "p.2"
+            }
+          ]
+        }
+      ],
+      "source_unit_count": 2,
+      "retained_source_unit_count": 2
+    },
+    {
+      "group_id": "GROUP-003",
+      "group_name": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "summary": "[REQ-005] 시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "req_ids": [
+        "REQ-005"
+      ],
+      "diff_conditions": "단독 요구사항 — 비교 대상 없음.",
+      "source_locations": [
+        "REQ-005 (COR-001): rfp-review-demo.pdf · p.2"
+      ],
+      "summary_status": "extractive",
+      "warnings": [],
+      "summary_unit_ids": [
+        "U001"
+      ],
+      "evidence": [
+        {
+          "unit_id": "U001",
+          "text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+          "req_ids": [
+            "REQ-005"
+          ],
+          "sources": [
+            {
+              "req_id": "REQ-005",
+              "source_req_id": "COR-001",
+              "doc_name": "rfp-review-demo.pdf",
+              "source_location": "p.2"
+            }
+          ]
+        }
+      ],
+      "source_unit_count": 1,
+      "retained_source_unit_count": 1
+    },
+    {
+      "group_id": "GROUP-004",
+      "group_name": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "summary": "[REQ-006] 월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "req_ids": [
+        "REQ-006"
+      ],
+      "diff_conditions": "단독 요구사항 — 비교 대상 없음.",
+      "source_locations": [
+        "REQ-006 (PMR-001): rfp-review-demo.pdf · p.2"
+      ],
+      "summary_status": "extractive",
+      "warnings": [],
+      "summary_unit_ids": [
+        "U001"
+      ],
+      "evidence": [
+        {
+          "unit_id": "U001",
+          "text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+          "req_ids": [
+            "REQ-006"
+          ],
+          "sources": [
+            {
+              "req_id": "REQ-006",
+              "source_req_id": "PMR-001",
+              "doc_name": "rfp-review-demo.pdf",
+              "source_location": "p.2"
+            }
+          ]
+        }
+      ],
+      "source_unit_count": 1,
+      "retained_source_unit_count": 1
+    }
+  ],
+  "pair_results": [
+    {
+      "case_id": "DOC-000001",
+      "req_a_id": "REQ-001",
+      "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "req_b_id": "REQ-002",
+      "req_b_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.1",
+      "req_b_source_req_id": "SFR-002",
+      "pred_label": "유사·관련",
+      "pred_reason": "로그인 시 비밀번호와 일회용 인증번호 확인과 이중 인증은 동일한 인증 방식을 요구하며 수행 의무가 겹치지 않는다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 확인 / B: 비밀번호 + 일회용 인증번호 이중 인증",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"로그인 시 비밀번호와 일회용 인증번호 확인과 이중 인증은 동일한 인증 방식을 요구하며 수행 의무가 겹치지 않는다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 확인 / B: 비밀번호 + 일회용 인증번호 이중 인증\", \"label\": \"유사·관련\"}",
+      "input_tokens": 820,
+      "output_tokens": 91,
+      "batch_elapsed_seconds": 6.147
+    },
+    {
+      "case_id": "DOC-000002",
+      "req_a_id": "REQ-001",
+      "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "req_b_id": "REQ-003",
+      "req_b_text": "접속 이력은 1년간 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.1",
+      "req_b_source_req_id": "SER-001",
+      "pred_label": "무관",
+      "pred_reason": "로그인 시 비밀번호와 일회용 인증번호 확인과 접속 이력 보관은 서로 다른 기능이다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 1년간 접속 이력 보관",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"로그인 시 비밀번호와 일회용 인증번호 확인과 접속 이력 보관은 서로 다른 기능이다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 1년간 접속 이력 보관\", \"label\": \"무관\"}",
+      "input_tokens": 806,
+      "output_tokens": 71,
+      "batch_elapsed_seconds": 6.147
+    },
+    {
+      "case_id": "DOC-000003",
+      "req_a_id": "REQ-001",
+      "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "req_b_id": "REQ-004",
+      "req_b_text": "접속 이력은 3년간 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "SER-002",
+      "pred_label": "무관",
+      "pred_reason": "로그인 시 비밀번호와 일회용 인증번호 확인과 접속 이력 보관은 서로 다른 기능이다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 3년간 접속 이력 보관",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"로그인 시 비밀번호와 일회용 인증번호 확인과 접속 이력 보관은 서로 다른 기능이다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 3년간 접속 이력 보관\", \"label\": \"무관\"}",
+      "input_tokens": 806,
+      "output_tokens": 71,
+      "batch_elapsed_seconds": 6.147
+    },
+    {
+      "case_id": "DOC-000004",
+      "req_a_id": "REQ-001",
+      "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "req_b_id": "REQ-005",
+      "req_b_text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "COR-001",
+      "pred_label": "무관",
+      "pred_reason": "로그인 인증과 백업 저장은 서로 다른 작업이다. 보안과 운영 분야에서 겹치지만 의무가 다르다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 데이터베이스 백업 및 별도 저장소",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"로그인 인증과 백업 저장은 서로 다른 작업이다. 보안과 운영 분야에서 겹치지만 의무가 다르다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 데이터베이스 백업 및 별도 저장소\", \"label\": \"무관\"}",
+      "input_tokens": 819,
+      "output_tokens": 78,
+      "batch_elapsed_seconds": 6.147
+    },
+    {
+      "case_id": "DOC-000005",
+      "req_a_id": "REQ-001",
+      "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+      "req_b_id": "REQ-006",
+      "req_b_text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "PMR-001",
+      "pred_label": "무관",
+      "pred_reason": "로그인 시 비밀번호와 일회용 인증번호 확인과 월간 유지보수 보고서 제출은 서로 다른 작업이다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 월간 유지보수 보고서 제출",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"로그인 시 비밀번호와 일회용 인증번호 확인과 월간 유지보수 보고서 제출은 서로 다른 작업이다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 월간 유지보수 보고서 제출\", \"label\": \"무관\"}",
+      "input_tokens": 813,
+      "output_tokens": 76,
+      "batch_elapsed_seconds": 5.433
+    },
+    {
+      "case_id": "DOC-000006",
+      "req_a_id": "REQ-002",
+      "req_a_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "req_b_id": "REQ-003",
+      "req_b_text": "접속 이력은 1년간 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-002",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.1",
+      "req_b_source_req_id": "SER-001",
+      "pred_label": "무관",
+      "pred_reason": "로그인 이중 인증과 접속 이력 보관은 서로 다른 기능이며 보안 분야만 같다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 1년간 접속 이력 보관",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"로그인 이중 인증과 접속 이력 보관은 서로 다른 기능이며 보안 분야만 같다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 1년간 접속 이력 보관\", \"label\": \"무관\"}",
+      "input_tokens": 813,
+      "output_tokens": 69,
+      "batch_elapsed_seconds": 5.433
+    },
+    {
+      "case_id": "DOC-000007",
+      "req_a_id": "REQ-002",
+      "req_a_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "req_b_id": "REQ-004",
+      "req_b_text": "접속 이력은 3년간 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-002",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "SER-002",
+      "pred_label": "무관",
+      "pred_reason": "로그인 이중 인증과 접속 이력 보관은 서로 다른 기능이며 보안 분야만 같다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 3년간 접속 이력 보관",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"로그인 이중 인증과 접속 이력 보관은 서로 다른 기능이며 보안 분야만 같다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 3년간 접속 이력 보관\", \"label\": \"무관\"}",
+      "input_tokens": 813,
+      "output_tokens": 69,
+      "batch_elapsed_seconds": 5.433
+    },
+    {
+      "case_id": "DOC-000008",
+      "req_a_id": "REQ-002",
+      "req_a_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "req_b_id": "REQ-005",
+      "req_b_text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-002",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "COR-001",
+      "pred_label": "무관",
+      "pred_reason": "인증 및 백업은 서로 다른 작업이며, 백업은 데이터의 보안을 보장하는 것이 목적이다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 매일 백업 및 별도 저장소",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"인증 및 백업은 서로 다른 작업이며, 백업은 데이터의 보안을 보장하는 것이 목적이다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 매일 백업 및 별도 저장소\", \"label\": \"무관\"}",
+      "input_tokens": 826,
+      "output_tokens": 72,
+      "batch_elapsed_seconds": 5.433
+    },
+    {
+      "case_id": "DOC-000009",
+      "req_a_id": "REQ-002",
+      "req_a_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+      "req_b_id": "REQ-006",
+      "req_b_text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SFR-002",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "PMR-001",
+      "pred_label": "무관",
+      "pred_reason": "인증 및 유지보수 보고는 서로 다른 작업이며 보안과 유지보수 분야만 같다.",
+      "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 / B: 월간 유지보수 보고서 제출",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"인증 및 유지보수 보고는 서로 다른 작업이며 보안과 유지보수 분야만 같다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 / B: 월간 유지보수 보고서 제출\", \"label\": \"무관\"}",
+      "input_tokens": 820,
+      "output_tokens": 68,
+      "batch_elapsed_seconds": 4.17
+    },
+    {
+      "case_id": "DOC-000010",
+      "req_a_id": "REQ-003",
+      "req_a_text": "접속 이력은 1년간 보관해야 한다.",
+      "req_b_id": "REQ-004",
+      "req_b_text": "접속 이력은 3년간 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SER-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "SER-002",
+      "pred_label": "유사·관련",
+      "pred_reason": "접속 이력 보관 기간이 다르다. 보안과 관련된 기능이다.",
+      "pred_diff_conditions": "A: 1년 / B: 3년",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"접속 이력 보관 기간이 다르다. 보안과 관련된 기능이다.\", \"diff_conditions\": \"A: 1년 / B: 3년\", \"label\": \"유사·관련\"}",
+      "input_tokens": 799,
+      "output_tokens": 53,
+      "batch_elapsed_seconds": 4.17
+    },
+    {
+      "case_id": "DOC-000011",
+      "req_a_id": "REQ-003",
+      "req_a_text": "접속 이력은 1년간 보관해야 한다.",
+      "req_b_id": "REQ-005",
+      "req_b_text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SER-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "COR-001",
+      "pred_label": "무관",
+      "pred_reason": "접속 이력 보관과 데이터베이스 백업은 서로 다른 기능이며, 보관 장소와 주기도 다르다.",
+      "pred_diff_conditions": "A: 1년간 / B: 매일 1회 백업",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"접속 이력 보관과 데이터베이스 백업은 서로 다른 기능이며, 보관 장소와 주기도 다르다.\", \"diff_conditions\": \"A: 1년간 / B: 매일 1회 백업\", \"label\": \"무관\"}",
+      "input_tokens": 812,
+      "output_tokens": 67,
+      "batch_elapsed_seconds": 4.17
+    },
+    {
+      "case_id": "DOC-000012",
+      "req_a_id": "REQ-003",
+      "req_a_text": "접속 이력은 1년간 보관해야 한다.",
+      "req_b_id": "REQ-006",
+      "req_b_text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.1",
+      "req_a_source_req_id": "SER-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "PMR-001",
+      "pred_label": "무관",
+      "pred_reason": "접속 이력 보관과 유지보수 보고는 서로 다른 기능이며 보안과 관리 분야에서 겹치지만 수행 의무는 다르다.",
+      "pred_diff_conditions": "A: 1년간 / B: 매월 마지막 영업일",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"접속 이력 보관과 유지보수 보고는 서로 다른 기능이며 보안과 관리 분야에서 겹치지만 수행 의무는 다르다.\", \"diff_conditions\": \"A: 1년간 / B: 매월 마지막 영업일\", \"label\": \"무관\"}",
+      "input_tokens": 806,
+      "output_tokens": 70,
+      "batch_elapsed_seconds": 4.17
+    },
+    {
+      "case_id": "DOC-000013",
+      "req_a_id": "REQ-004",
+      "req_a_text": "접속 이력은 3년간 보관해야 한다.",
+      "req_b_id": "REQ-005",
+      "req_b_text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.2",
+      "req_a_source_req_id": "SER-002",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "COR-001",
+      "pred_label": "무관",
+      "pred_reason": "접속 이력 보관과 데이터베이스 백업은 서로 다른 기능이며, 보관 장소와 주기도 다르다.",
+      "pred_diff_conditions": "A: 3년간 / B: 매일 1회 백업",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"접속 이력 보관과 데이터베이스 백업은 서로 다른 기능이며, 보관 장소와 주기도 다르다.\", \"diff_conditions\": \"A: 3년간 / B: 매일 1회 백업\", \"label\": \"무관\"}",
+      "input_tokens": 812,
+      "output_tokens": 67,
+      "batch_elapsed_seconds": 4.912
+    },
+    {
+      "case_id": "DOC-000014",
+      "req_a_id": "REQ-004",
+      "req_a_text": "접속 이력은 3년간 보관해야 한다.",
+      "req_b_id": "REQ-006",
+      "req_b_text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.2",
+      "req_a_source_req_id": "SER-002",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "PMR-001",
+      "pred_label": "무관",
+      "pred_reason": "접속 이력 보관과 유지보수 보고는 서로 다른 기능이며 보안과 운영 분야에서 겹치는 점이 있다.",
+      "pred_diff_conditions": "A: 3년간 / B: 매월 마지막 영업일",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"접속 이력 보관과 유지보수 보고는 서로 다른 기능이며 보안과 운영 분야에서 겹치는 점이 있다.\", \"diff_conditions\": \"A: 3년간 / B: 매월 마지막 영업일\", \"label\": \"무관\"}",
+      "input_tokens": 806,
+      "output_tokens": 67,
+      "batch_elapsed_seconds": 4.912
+    },
+    {
+      "case_id": "DOC-000015",
+      "req_a_id": "REQ-005",
+      "req_a_text": "시스템의 데이터베이스를 매일 1회 백업하고 별도 저장소에 보관해야 한다.",
+      "req_b_id": "REQ-006",
+      "req_b_text": "월간 유지보수 보고서를 매월 마지막 영업일에 제출해야 한다.",
+      "split": "",
+      "req_a_doc_name": "rfp-review-demo.pdf",
+      "req_a_doc_type": "PDF",
+      "req_a_source_location": "p.2",
+      "req_a_source_req_id": "COR-001",
+      "req_b_doc_name": "rfp-review-demo.pdf",
+      "req_b_doc_type": "PDF",
+      "req_b_source_location": "p.2",
+      "req_b_source_req_id": "PMR-001",
+      "pred_label": "무관",
+      "pred_reason": "백업과 유지보수 보고서는 서로 다른 작업이며, 데이터베이스 백업은 데이터 보호를 위한 것이고, 유지보수 보고서는 운영 관리에 해당한다.",
+      "pred_diff_conditions": "A: 매일 1회 백업 / B: 월간 유지보수 보고서 제출",
+      "status": "ok",
+      "error": "",
+      "raw_response": "{\"reason\": \"백업과 유지보수 보고서는 서로 다른 작업이며, 데이터베이스 백업은 데이터 보호를 위한 것이고, 유지보수 보고서는 운영 관리에 해당한다.\", \"diff_conditions\": \"A: 매일 1회 백업 / B: 월간 유지보수 보고서 제출\", \"label\": \"무관\"}",
+      "input_tokens": 819,
+      "output_tokens": 87,
+      "batch_elapsed_seconds": 4.912
+    }
+  ],
+  "status": "ok",
+  "warnings": [],
+  "stats": {
+    "requirement_count": 6,
+    "pair_count": 15,
+    "successful_pairs": 15,
+    "failed_pairs": 0,
+    "group_count": 4,
+    "pair_inference_seconds": 22.129,
+    "grouping_seconds": 0.0,
+    "summary_seconds": 2.915,
+    "elapsed_seconds": 25.045
+  },
+  "run": {
+    "model": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "device": "cuda",
+      "dtype": "torch.bfloat16",
+      "load_seconds": 7.23,
+      "prompt_version": "rfp-function-v1",
+      "enable_thinking": false,
+      "generation": {
+        "do_sample": false,
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "seed": 42,
+        "max_new_tokens": 384,
+        "max_input_tokens": 4096
+      },
+      "environment": {
+        "python": "3.13.18",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "accelerate": "1.16.0",
+          "huggingface-hub": "0.36.2"
+        },
+        "cuda_available": true,
+        "torch_cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "gpu_free_gib": 6.83,
+        "gpu_total_gib": 7.96,
+        "bf16_supported": true,
+        "ready": true,
+        "device": "cuda"
+      },
+      "adapter": "<MODEL_ROOT>/artifacts/rfp3-qlora-relabelled-20261127/adapter",
+      "adapter_training": {
+        "base_model": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "prompt_version": "rfp-pair-v2",
+        "system_prompt_sha256": "a2f5076cfea5ca6db93afd18cead2464abfcfe987c9636488c48beee87feb5e9",
+        "dataset": "<TRAINING_ROOT>/pairs_gt.csv",
+        "dataset_sha256": "731d1f9ca0b87e2da27be417ab224abfd94831b15d8f36b5246c11b1a0ca4d5b",
+        "provenance_sha256": "86a813a7b358fed91a1a5a6ce222c0e92873fd7dce0b4194ca14faa15d5b9120",
+        "split_counts": {
+          "train": 88,
+          "val": 9,
+          "test": 18
+        },
+        "split_labels": {
+          "train": {
+            "유사·관련": 41,
+            "무관": 41,
+            "중복": 6
+          },
+          "val": {
+            "유사·관련": 3,
+            "무관": 5,
+            "중복": 1
+          },
+          "test": {
+            "무관": 15,
+            "유사·관련": 2,
+            "중복": 1
+          }
+        },
+        "max_observed_tokens": 1612,
+        "completion_only_loss": true,
+        "enable_thinking": false,
+        "annotation_status": "assistant_reviewed_pending_team_adjudication",
+        "settings": {
+          "pairs": "src\\data\\output\\datasets\\rfp3_relabelled_20261127\\pairs_gt.csv",
+          "provenance": "src\\data\\output\\datasets\\rfp3_relabelled_20261127\\provenance.json",
+          "out": "artifacts\\rfp3-qlora-relabelled-20261127",
+          "epochs": 2,
+          "learning_rate": 0.0001,
+          "gradient_accumulation": 4,
+          "max_length": 2048,
+          "rank": 8,
+          "seed": 42,
+          "prepare_only": false
+        },
+        "quantization": "4-bit NF4 double quantization",
+        "compute_dtype": "bfloat16",
+        "gpu": "NVIDIA GeForce RTX 4070 Ti",
+        "trainable_parameters": 8716288,
+        "versions": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.18.0",
+          "bitsandbytes": "0.48.2"
+        },
+        "selected_epoch": 2,
+        "validation_loss": 1.330098549524943
+      },
+      "adapter_execution": {
+        "pair_mode": "merged",
+        "summary_mode": "base_model",
+        "base_restore": "exact_cpu_snapshot"
+      },
+      "relation_generation": {
+        "do_sample": false,
+        "response_format": "full_json",
+        "reason_before_label": true,
+        "max_new_tokens": 384,
+        "early_label_stopping": false
+      },
+      "decision_policy": "function_v1",
+      "inference_instructions_sha256": "5c6d7cc1f9d2a1e513f0f66f5efd653ed15f8b24c5b3643c8f4d40e0334ac1a0"
+    },
+    "batch_size": 4,
+    "pair_generation": "all_unordered_pairs",
+    "pair_inference_method": "predict_pairs",
+    "detailed_pairs_requested": true,
+    "pair_explanations": "generated",
+    "pair_explanation_counts": {
+      "not_requested": 0,
+      "generated": 15
+    },
+    "document_decoding": "greedy",
+    "document_generation": {
+      "do_sample": false,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 384,
+      "relation_max_new_tokens": null,
+      "summary_adapter_enabled": false
+    },
+    "grouping": "all_member_relations_required",
+    "summary": "source_unit_selection_with_unselected_text_preserved"
+  }
+}

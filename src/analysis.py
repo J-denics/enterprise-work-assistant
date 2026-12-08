@@ -99,7 +99,8 @@ def analyze_requirements(requirements: list[dict], classifier, progress_callback
     rows = validate_requirements(requirements)
     pairs = make_pairs(rows)
     records, warnings = [], []
-    use_relations = not detailed_pairs and callable(getattr(classifier, "predict_relations", None))
+    needs_comparison = getattr(getattr(classifier, "config", None), "decision_policy", "legacy") == "function_v1"
+    use_relations = not (detailed_pairs or needs_comparison) and callable(getattr(classifier, "predict_relations", None))
     batch_predictor = (classifier.predict_relations if use_relations else getattr(classifier, "predict_pairs", None))
     method = "predict_relations" if use_relations else "predict_pairs" if callable(batch_predictor) else "predict_pair"
     configured_output_limit = getattr(getattr(classifier, "config", None), "max_new_tokens", None)
@@ -225,6 +226,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True, help="결과 JSON (그룹 CSV도 함께 저장)")
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--merge-adapter", action="store_true", help="쌍 비교 동안 Adapter 병합 가속 사용")
+    parser.add_argument("--decision-policy", choices=("legacy", "function_v1"), default="legacy")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--max-input-tokens", type=int, default=4096)
@@ -254,7 +256,7 @@ def main(argv=None):
             classifier = RequirementClassifier(InferenceConfig(
                 adapter=args.adapter, device=args.device, local_files_only=not args.allow_download,
                 max_input_tokens=args.max_input_tokens, max_new_tokens=args.max_new_tokens,
-                merge_adapter=args.merge_adapter))
+                merge_adapter=args.merge_adapter, decision_policy=args.decision_policy))
         report = analyze_requirements(requirements, classifier, batch_size=args.batch_size,
                                       detailed_pairs=args.detailed_pairs,
                                       progress_callback=lambda done, total: print(f"비교 {done}/{total}", file=sys.stderr, flush=True))

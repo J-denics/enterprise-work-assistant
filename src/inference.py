@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from src.decision_policy import POLICIES, apply_policy, policy_hash
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = "Qwen/Qwen3-1.7B"
 DEFAULT_REVISION = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
@@ -58,6 +60,7 @@ class InferenceConfig:
     seed: int = 42
     adapter: Path | None = None
     merge_adapter: bool = False
+    decision_policy: str = "legacy"
 
     def __post_init__(self):
         if self.device not in {"cuda", "cpu"}:
@@ -68,6 +71,8 @@ class InferenceConfig:
             raise ValueError("seed는 0 이상 2**32 미만이어야 합니다.")
         if type(self.merge_adapter) is not bool:
             raise ValueError("merge_adapter는 참 또는 거짓이어야 합니다.")
+        if self.decision_policy not in POLICIES:
+            raise ValueError("알 수 없는 판정 정책입니다.")
 
     @property
     def resolved_revision(self):
@@ -336,6 +341,18 @@ class RequirementClassifier:
             "relation_generation": {"do_sample": False, "max_prefix_tokens": RELATION_MAX_NEW_TOKENS,
                                     "response_format": "label_prefix", "fallback": "full_json"},
         }
+        self.metadata["decision_policy"] = self.config.decision_policy
+        self.metadata["inference_instructions_sha256"] = policy_hash(self.config.decision_policy, SYSTEM_PROMPT)
+        if self.config.decision_policy == "function_v1":
+            self.metadata["prompt_version"] = "rfp-function-v1"
+            self.metadata["generation"].update(do_sample=False)
+            self.metadata["relation_generation"] = {
+                "do_sample": False, "response_format": "full_json", "reason_before_label": True,
+                "max_new_tokens": self.config.max_new_tokens, "early_label_stopping": False,
+            }
+
+    def _messages(self, pair: dict) -> list[dict]:
+        return apply_policy(build_messages(pair), self.config.decision_policy)
 
     @property
     def is_usable(self):
@@ -355,6 +372,8 @@ class RequirementClassifier:
                 yield
 
     def predict_pair(self, pair: dict) -> dict:
+        if self.config.decision_policy == "function_v1":
+            return self.predict_pairs([pair], batch_size=1)[0]
         with self.classification_session():
             return self._predict_pair(pair)
 
@@ -368,7 +387,7 @@ class RequirementClassifier:
         started = time.perf_counter()
         try:
             text = self.tokenizer.apply_chat_template(
-                build_messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False,
+                self._messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False,
             )
             # 긴 본문을 조용히 자르지 않고 해당 사례의 오류로 남깁니다.
             inputs = self.tokenizer(text, return_tensors="pt", add_special_tokens=False, truncation=False)
@@ -422,6 +441,9 @@ class RequirementClassifier:
         Group summaries continue to use complete source requirements. Call
         predict_pairs when the generated per-pair reason/difference is required.
         """
+        if self.config.decision_policy == "function_v1":
+            # The judgment follows the evidence; prefix-only stopping is not valid here.
+            return self.predict_pairs(pairs, batch_size=batch_size)
         if type(batch_size) is not int or batch_size < 1:
             raise ValueError("batch_size는 1 이상의 정수여야 합니다.")
         pairs = [validate_pair(pair) for pair in pairs]
@@ -445,7 +467,7 @@ class RequirementClassifier:
         prompts, indices = [], []
         for index, pair in enumerate(pairs):
             prompt = self.tokenizer.apply_chat_template(
-                build_messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False)
+                self._messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False)
             count = len(self.tokenizer.encode(prompt, add_special_tokens=False))
             records[index]["input_tokens"] = count
             # Match detailed mode's input/context validation; never truncate a source.
@@ -539,7 +561,7 @@ class RequirementClassifier:
         prompts, indices = [], []
         for index, pair in enumerate(pairs):
             prompt = self.tokenizer.apply_chat_template(
-                build_messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False)
+                self._messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False)
             count = len(self.tokenizer.encode(prompt, add_special_tokens=False))
             records[index]["input_tokens"] = count
             if (count > self.config.max_input_tokens
@@ -674,6 +696,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--adapter", type=Path, help="src.train으로 저장한 Adapter 폴더")
     parser.add_argument("--merge-adapter", action="store_true", help="쌍 비교 중 Adapter를 병합하고 종료 시 기본 가중치를 복원")
+    parser.add_argument("--decision-policy", choices=POLICIES, default="legacy",
+                        help="function_v1은 기능·조건 비교를 먼저 생성하고 판정합니다")
     args = parser.parse_args(argv)
     if args.check_env:
         info = environment_info(args.device)
@@ -691,7 +715,7 @@ def main(argv: list[str] | None = None) -> int:
             model_id=args.model, revision=args.revision, device=args.device,
             cache_dir=args.cache_dir, local_files_only=args.local_files_only,
             max_input_tokens=args.max_input_tokens, max_new_tokens=args.max_new_tokens, seed=args.seed,
-            adapter=args.adapter, merge_adapter=args.merge_adapter,
+            adapter=args.adapter, merge_adapter=args.merge_adapter, decision_policy=args.decision_policy,
         )
         print(f"모델 로딩: {config.model_id} / {config.device}", file=sys.stderr, flush=True)
         classifier = RequirementClassifier(config)
