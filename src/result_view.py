@@ -82,14 +82,23 @@ def render_pair_detail(pair: dict, requirements: dict) -> None:
     else:
         st.markdown("**모델이 작성한 판정 이유**")
         st.text(pair.get("pred_reason") or "저장된 설명이 없습니다.")
-        st.markdown("**모델이 작성한 조건 차이**")
+        st.markdown("**판정된 조건 차이**")
         st.text(pair.get("pred_diff_conditions") or "저장된 설명이 없습니다.")
+        if pair.get("decision_source") == "bidirectional_equivalent":
+            st.caption("문장 순서를 바꾼 비교에서도 같은 의무·조건으로 판정해 조건 차이를 ‘없음’으로 표시했습니다.")
+        if pair.get("semantic_review", {}).get("status") == "failed_kept_primary":
+            st.warning("추가 검토에 실패해 1차 판정을 유지했습니다. 상세 오류는 결과 JSON에서 확인할 수 있습니다.")
+        if pair.get("decision_evidence_order") == "reverse":
+            st.caption(f"이 근거의 A는 {pair['req_b_id']}, B는 {pair['req_a_id']}입니다. 아래 원문도 이 순서로 표시합니다.")
         st.caption("위 설명은 모델의 판단입니다. 아래 원문과 대조해 주세요.")
+    left_id, right_id = pair["req_a_id"], pair["req_b_id"]
+    if pair.get("decision_evidence_order") == "reverse":
+        left_id, right_id = right_id, left_id
     left, right = st.columns(2)
     with left:
-        render_source(requirements[pair["req_a_id"]])
+        render_source(requirements[left_id])
     with right:
-        render_source(requirements[pair["req_b_id"]])
+        render_source(requirements[right_id])
 
 
 def render_summary(group: dict, requirements: dict) -> None:
@@ -122,7 +131,7 @@ def render_reason(group: dict, pairs: list[dict], requirements: dict) -> None:
     internal = related_pairs(group, pairs, internal=True)
     if len(group["req_ids"]) > 1:
         st.info(f"그룹 안의 모든 조합 {len(internal)}쌍이 ‘중복’ 또는 ‘유사·관련’으로 판정되어 함께 묶였습니다.")
-        st.caption("중복: 핵심 요구와 조건이 같음 · 유사·관련: 구체적인 기능·의무가 겹치지만 범위·조건이 다를 수 있음")
+        st.caption("중복: 핵심 요구와 조건이 같음 · 유사·관련: 기능이 겹치거나, 명시된 상태·산출물로 직접 연결됨")
     elif related_pairs(group, pairs, internal=False):
         st.info("다른 그룹의 모든 구성원과 관련된다는 조건을 충족하지 못해 단독으로 남았습니다.")
     if internal:

@@ -115,6 +115,21 @@ class ResultReviewTests(unittest.TestCase):
             app.clear_analysis()
         self.assertEqual(set(state), {"requirements"})
 
+    def test_reversed_review_evidence_matches_the_displayed_source_order(self):
+        pair = self.result["pair_results"][0]
+        pair.update(pred_reason="A가 B의 결과를 사용한다.", pred_diff_conditions="A / B",
+                    explanation_status="generated", decision_evidence_order="reverse",
+                    semantic_review={"status": "failed_kept_primary"})
+        at = AppTest.from_string("import streamlit as st\nfrom src.result_view import render_pair_detail\n"
+                                "render_pair_detail(st.session_state['pair'], st.session_state['rows'])")
+        at.session_state["pair"], at.session_state["rows"] = pair, self.rows
+        at.run()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("A는 R2, B는 R1" in item.value for item in at.caption))
+        self.assertTrue(any("1차 판정을 유지" in item.value for item in at.warning))
+        self.assertEqual(at.columns[0].text[0].value, self.rows["R2"]["req_text"])
+        self.assertEqual(at.columns[1].text[0].value, self.rows["R1"]["req_text"])
+
 
 if __name__ == "__main__":
     unittest.main()

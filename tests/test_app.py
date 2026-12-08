@@ -200,7 +200,7 @@ class AppHelperTests(unittest.TestCase):
             with patch.object(app, "LATEST_ADAPTER", latest), patch.object(app, "PREVIOUS_ADAPTER", previous):
                 self.assertEqual(list(app.available_models()), ["previous", "base"])
                 create_adapter(latest.parent, "a" * 64)
-                self.assertEqual(list(app.available_models()), ["functional", "latest", "previous", "base"])
+                self.assertEqual(list(app.available_models()), ["semantic", "functional", "latest", "previous", "base"])
                 result_path = latest.parent / "training_result.json"
                 result = json.loads(result_path.read_text())
                 result["dataset_sha256"] = "c" * 64

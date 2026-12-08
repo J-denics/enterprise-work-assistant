@@ -19,6 +19,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.document_parser import parse_rfp
+from src.decision_policy import FULL_COMPARISON_POLICIES
 
 MODEL_ROOT = Path(os.environ.get("REQCHECK_MODEL_ROOT", PROJECT_ROOT)).expanduser().resolve()
 MODEL_CACHE = MODEL_ROOT / ".cache" / "huggingface" / "hub"
@@ -70,7 +71,9 @@ def available_models() -> dict[str, dict]:
             models[key] = {"label": label, "adapter": adapter, "training": info}
     models["base"] = {"label": BASE_MODEL_LABEL, "adapter": None, "training": None}
     if "latest" in models:
-        models = {"functional": {**models["latest"], "label": "기능·조건 중심 분석 (개선)",
+        models = {"semantic": {**models["latest"], "label": "의미·업무 흐름 분석 (개선)",
+                               "decision_policy": "function_v2"},
+                  "functional": {**models["latest"], "label": "기능·조건 중심 분석 (이전 개선)",
                                   "decision_policy": "function_v1"}, **models}
     return models
 
@@ -445,7 +448,7 @@ def main() -> None:
                                      format_func=lambda key: models[key]["label"], on_change=clear_analysis)
             model = models[model_key]
             model_label = model["label"]
-            function_policy = model.get("decision_policy") == "function_v1"
+            function_policy = model.get("decision_policy") in FULL_COMPARISON_POLICIES
             if model["training"] is not None:
                 counts = model["training"]["split_counts"]
                 st.caption(f"{model_label} · 학습 {counts['train']}쌍 / 검증 {counts['val']}쌍 / 평가 {counts['test']}쌍")
@@ -471,7 +474,9 @@ def main() -> None:
             if not function_policy:
                 render_model_comparison(models, configured_max_new_tokens=max_new_tokens)
                 render_speed_comparison(models)
-            if function_policy:
+            if model.get("decision_policy") == "function_v2":
+                st.caption("기능·조건을 비교한 뒤 문장 순서를 바꿔 의미상 중복과 명시적인 업무 연결을 추가 검토합니다. 기존 개선 분석보다 시간이 더 걸립니다.")
+            elif function_policy:
                 st.caption("구체적인 기능과 조건의 비교 근거를 먼저 생성한 뒤 관계를 판정합니다. 같은 보안·운영 분야라는 이유만으로 묶지 않도록 기준과 예시를 보강했습니다. 기존 빠른 판정보다 시간이 더 걸립니다.")
             elif not detailed_pairs:
                 st.caption("빠른 그룹 분석: 각 쌍은 관계를 판정하고, 그룹 요약·원문·조건은 그대로 제공합니다. 쌍별 상세 설명은 기본적으로 생성하지 않으며, 관계를 확정하지 못한 쌍은 상세 방식으로 다시 처리합니다.")

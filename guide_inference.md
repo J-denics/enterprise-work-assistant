@@ -4,6 +4,10 @@
 
 CLI 기본 판정 정책은 기존 `legacy`입니다. 최신 Adapter에 **`--decision-policy function_v1`**을 추가하면 기능·조건 비교를 먼저 생성하는 개선 정책을 사용합니다. 이 모드는 단일 쌍도 greedy decoding으로 실행하고, 상세 JSON을 끝까지 생성합니다. `src.analysis` 문서 분석 CLI에서도 같은 옵션을 지원하며 `--detailed-pairs`를 생략해도 개선 정책은 상세 비교를 수행합니다. 정책과 입력 예시의 해시는 결과 JSON에 기록됩니다. 이전 테스트 점수를 새 정책의 성능으로 재사용하지 않으며 [전후 검증과 한계](docs/model-review/README.md)를 참고하세요.
 
+**`--decision-policy function_v2`**는 같은 최신 Adapter로 v1 판정 뒤 정방향·역방향의 관계 유형을 생성합니다. 1차 중복은 유지하고, 그 외에는 양방향 `equivalent` 일치 시 중복, 한 방향 이상의 `direct_link` 검출 시 유사·관련으로 보완하며 나머지는 1차 판정을 유지합니다. 검토 두 응답이 모두 유효해야 보완합니다. 입력 단어를 검사해 라벨을 바꾸는 규칙은 없습니다. 각 생성에 토큰 상한을 적용하고 원문은 자르지 않습니다. 추가 검토의 길이 초과·잘못된 JSON은 1차 판정 유지와 오류 기록으로 처리합니다.
+
+`semantic_review`에는 1차·정방향·역방향의 원래 응답과 토큰 수를, `decision_source`에는 최종 선택 근거를 저장합니다. 중복으로 보완한 경우 최종 `diff_conditions`는 동등 판정에서 도출한 ‘없음’이며, 원래 비교 문구는 검토 기록에 남습니다. `decision_evidence_order=reverse`이면 최종 설명의 A/B는 입력 B/A 순서입니다. UI는 이 순서를 표시하고 원문 카드도 맞춰 배치합니다. 고정 지시문 해시는 1차 프롬프트·검토 예시·결합 규칙을 함께 포함합니다. [v2 전후 검증](docs/semantic-review/README.md)을 참고하세요.
+
 ## 1. 환경 설치
 
 프로젝트 최상위 폴더에서 실행합니다. 검증 환경은 Windows, Python 3.13.18, RTX 4070 Ti 12GB, PyTorch 2.9.1+cu128, Transformers 4.57.6입니다. 기본 모델은 `Qwen/Qwen3-1.7B`, 리비전은 `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`로 고정했습니다.

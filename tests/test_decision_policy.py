@@ -33,13 +33,14 @@ class DecisionPolicyTests(unittest.TestCase):
 
     def test_quality_mode_does_not_stop_before_reason_or_use_sampled_single_pair(self):
         classifier = object.__new__(inference.RequirementClassifier)
-        classifier.config = inference.InferenceConfig(decision_policy="function_v1")
         pair = self.pair()
-        with patch.object(classifier, "predict_pairs", return_value=[{"complete": True}]) as full:
-            self.assertEqual(classifier.predict_relations([pair], batch_size=2), [{"complete": True}])
-            full.assert_called_with([pair], batch_size=2)
-            self.assertEqual(classifier.predict_pair(pair), {"complete": True})
-            full.assert_called_with([pair], batch_size=1)
+        for policy in ("function_v1", "function_v2"):
+            classifier.config = inference.InferenceConfig(decision_policy=policy)
+            with self.subTest(policy=policy), patch.object(classifier, "predict_pairs", return_value=[{"complete": True}]) as full:
+                self.assertEqual(classifier.predict_relations([pair], batch_size=2), [{"complete": True}])
+                full.assert_called_with([pair], batch_size=2)
+                self.assertEqual(classifier.predict_pair(pair), {"complete": True})
+                full.assert_called_with([pair], batch_size=1)
 
     def test_same_weights_different_policy_reloads_slot(self):
         models = {"legacy": {"adapter": Path("adapter")},
@@ -73,7 +74,7 @@ class DecisionPolicyTests(unittest.TestCase):
                     patch.object(app, "load_classifier", return_value=classifier), \
                     patch.object(app, "render_model_comparison") as old_scores:
                 at = AppTest.from_string("from src.app import main\nmain()", default_timeout=15).run()
-                self.assertEqual(at.selectbox(key="analysis_model_choice").value, "functional")
+                self.assertEqual(at.selectbox(key="analysis_model_choice").value, "semantic")
                 old_scores.assert_not_called()
                 at.file_uploader[0].set_value(("example.pdf", b"content", "application/pdf")).run()
                 at.button[0].click().run()

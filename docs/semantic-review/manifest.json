@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-08",
+  "tests_passed": 179,
+  "policy_sha256": {
+    "function_v1": "5c6d7cc1f9d2a1e513f0f66f5efd653ed15f8b24c5b3643c8f4d40e0334ac1a0",
+    "function_v2": "db1b87ec81f1977a19c76079fe1aefe4db46eedd182279027920f3277af57526"
+  },
+  "raw_browser_result_sha256": "4f83c314bb68f1759ee8b53aae28f5a1976fa154d0aa1e58a96b1f49715b7158",
+  "browser_path_redactions": [
+    "run.model.adapter",
+    "run.model.adapter_training.dataset"
+  ],
+  "hash_policy": "UTF-8 text with LF normalization; PDF/JPG binary",
+  "files": {
+    "docs/semantic-review/README.md": "d8fff600a2745e3709fdf6646302eafdea6a7e1897288d742adebcff9c0ab8e1",
+    "docs/semantic-review/browser-analysis.json": "96de7cfcdcaa09ce5eb02b2bdd21bd219c1cb1e8bf2c9548006afea3f39630ad",
+    "docs/semantic-review/comparison-summary.json": "7c3ce2b86107bd2f45441a20953d4f4b4641b82525594477f19633ac97be02ac",
+    "docs/semantic-review/diagnostic-summary.json": "a659c7a576c15637d9cb6dfd7c090be7802bd5d16f59d4f0d0723dc0e6bc6beb",
+    "docs/semantic-review/direct-link-review.jpg": "ebfeb817fd6a5ff8fa48f75bf2b46953ab9a416207e0fa99859ce22f5bc7feab",
+    "docs/semantic-review/duplicate-review.jpg": "6a48c28ab28bd416102091119d5ca8caa57a5770103dc0b38f9e2407f727f459",
+    "docs/semantic-review/evaluation.json": "2c625158e4108d8767c5cbc59e82649d584c77d9b6f903443286d8fd5022f744",
+    "docs/semantic-review/improved-analysis.json": "e6766d146d66b786606dbcaed5df779b582a8afdda8d71ccebce8dc2afd4f920",
+    "examples/relation-v2-validation.json": "b39f8442ece83ae2033a7486462cf98925e8f1fb2e43b1127cb5c4481c3f1bfe",
+    "examples/rfp-semantic-demo.pdf": "e5973ed9e8482a6b800499eb44be173ff81483eccdd4c08958763c2f57d05e5b",
+    "scripts/evaluate_semantic_policy.py": "bb69e32199d45e63a544bc9ab9552ef730a46555da267afc95c5c43a1d75de20",
+    "src/analysis.py": "356c8a8695f72c662ce3a726d45fdb648b8d702546f6322a51b64121ab89b79b",
+    "src/app.py": "7eccfd3dd65bc5669f064aa3adcfcfc123cf3276323c2598602d78260869f443",
+    "src/decision_policy.py": "c66a588e012a7a5c868cb9461af474ca342e887c25162edba881401d49d5e055",
+    "src/inference.py": "1f94de19d9b98592f5058e1d5b84591eecd0f4dc3ac0134ed6b687ac436f81fc",
+    "src/result_view.py": "392aa22be50a7f0573a41be78743147a3c93cadfa58a0edc403f2f893a736544",
+    "src/semantic_policy.py": "dc7e84c28a2b32f8eecb6a8f486c6e967d2ece9e7c236c703233847da0fb51af",
+    "tests/test_app.py": "d7d8c08e04a8f22dd742d5e5f5416597795d876d71d745aecd2fe62a295a0687",
+    "tests/test_decision_policy.py": "6fb4a00b8737f52c2f0233fddf2989ca68e274b5d1da38bdd9cd971d0b496d76",
+    "tests/test_result_view.py": "5514e2d3a7d2b56579a5ebccab2fd124fb08928e3a1e2f885ec78bc35c887d3a",
+    "tests/test_semantic_review.py": "64d7401e5ba2cf1bd235431ab4404e4f898a46251c9fe586dabf2e4725cade65"
+  }
+}
