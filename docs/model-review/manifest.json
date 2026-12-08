@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Seoul",
+  "tests_passed": 175,
+  "raw_browser_result_sha256": "0878f4b7a1d55fb13b0434b55d61882dbde9f08f03ee9bfc0f0c14e877731511",
+  "browser_observed_stats": {
+    "requirement_count": 6,
+    "pair_count": 15,
+    "successful_pairs": 15,
+    "failed_pairs": 0,
+    "group_count": 4,
+    "pair_inference_seconds": 22.179,
+    "grouping_seconds": 0.0,
+    "summary_seconds": 3.021,
+    "elapsed_seconds": 25.201
+  },
+  "redactions": [
+    "run.model.adapter",
+    "run.model.adapter_training.dataset"
+  ],
+  "hash_policy": "UTF-8 text with LF normalization; jpg binary bytes",
+  "files": {
+    "src/decision_policy.py": "0fa61016ff598d897196051ff93322e3cf899ce5d419bb1a0a6e4f2be0e61bb9",
+    "src/inference.py": "ebc5437a71d85e0e7ff41376c70d7ce70758023f7074ed20ef92c067a193f9ae",
+    "src/analysis.py": "2161c4c2b5e1611b1c17f4203b5b21abbf900ad3fc6babca527c4006922d4d40",
+    "src/app.py": "a1e945c4531aaca12b8b27403dd70490a59e79230a438fb923e5760c9bde177a",
+    "src/result_view.py": "bdfa402021a4a8a5ce5206e1d70c705f2e2f9a4493e83620534779e36d06315e",
+    "tests/test_decision_policy.py": "dfd961d6b6049fc8fa24d89556ef64c05e5c5a10e55b39bee8ded4087306934c",
+    "scripts/evaluate_function_policy.py": "ba5a018e30d2d2094e448659771656dec6ba05516302470d79f9193689db54c4",
+    "examples/relation-evaluation.json": "4657b2b7618f88d6265ee37379e5de7bddc89d378cd8e50682f4e3cc2a9b9ac0",
+    "docs/model-review/evaluation.json": "5312c756e0b7e8ae4f6cbc17b546c273cef870107e139bf377415c6a01381ffc",
+    "docs/model-review/improved-analysis.json": "6c728854efcbfea51b234487c391272d70736239f63ccd0becffd50beb4729d4",
+    "docs/model-review/browser-analysis.json": "2394154f6cefc6e36e3625dbf6fdc8822cb6a0f1ddca70e0481f1e989752d6c3",
+    "docs/model-review/diagnostic-summary.json": "f12dcce5ca7b7eb4ba7d1c45da24d1a5020bcac8d39de2c5424520c5340fea53",
+    "docs/model-review/separated-groups.jpg": "c12a5bb2221156ddd7516264d8caf46057def6f0033b9f66066ffb03a93ff560",
+    "docs/model-review/auth-history-judgment.jpg": "b08b7e438b66005c4712babb7d57d9c4280b2f7d104afeab83075a408563e5b8"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "scope": "Pure gate applicability check over saved inputs, not a model rerun",
+  "policy_sha256": "727154ee3a60fbdebfc993946b957c0e6ec6b65e7039357479e0b4986efcd9a7",
+  "source_sha256": "058920cace0772f8d0c73536c3f4f519c6b8456f747b50784d455caac84d0318",
+  "suites": {
+    "new_validation": {
+      "count": 24,
+      "affected": []
+    },
+    "new_validation_reversed": {
+      "count": 24,
+      "affected": []
+    },
+    "targets_single_reversed": {
+      "count": 6,
+      "affected": []
+    },
+    "guard_validation": {
+      "count": 12,
+      "affected": [
+        {
+          "case_id": "G-09",
+          "a": [
+            [
+              "작업요청",
+              "후"
+            ]
+          ],
+          "b": [
+            [
+              "작업승인",
+              "후"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

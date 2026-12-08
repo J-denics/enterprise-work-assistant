@@ -1,0 +1,681 @@
+{
+  "rfp-diagnosis.json": {
+    "runs": {
+      "legacy_separate_fast": {
+        "total": 27,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000002",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000003",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000006",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000007",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000011",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000013",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-01",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-02",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-03",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-04",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-11",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 7.61
+      },
+      "legacy_separate_full": {
+        "total": 6,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000002",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000003",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 12.547
+      },
+      "legacy_merged_fast": {
+        "total": 15,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000002",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000003",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000006",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000007",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000011",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000013",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 3.977
+      },
+      "strict_adapter_fast": {
+        "total": 27,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000002",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000003",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000004",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000005",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000006",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000007",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000008",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000011",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000012",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000013",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000014",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000015",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-01",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-02",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-03",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-04",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-09",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-10",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-11",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-12",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 6.804
+      },
+      "legacy_base_fast": {
+        "total": 27,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000002",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000011",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000012",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000013",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000014",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-01",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-05",
+            "expected": "유사·관련",
+            "actual": "중복",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-11",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 3.94
+      },
+      "strict_base_fast": {
+        "total": 27,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000002",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000003",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000006",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000007",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000010",
+            "expected": "유사·관련",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DOC-000011",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000012",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000013",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000014",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000015",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-01",
+            "expected": "중복",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DEV-02",
+            "expected": "중복",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DEV-03",
+            "expected": "중복",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DEV-04",
+            "expected": "중복",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DEV-05",
+            "expected": "유사·관련",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DEV-08",
+            "expected": "유사·관련",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DEV-09",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-11",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-12",
+            "expected": "무관",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 42.636
+      }
+    },
+    "old_detailed_examples": [
+      {
+        "case_id": "DOC-000001",
+        "req_a_id": "REQ-001",
+        "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+        "req_b_id": "REQ-002",
+        "req_b_text": "사용자 로그인에는 비밀번호 및 일회용 인증번호를 이용한 이중 인증을 적용한다.",
+        "split": "",
+        "req_a_doc_name": "rfp-review-demo.pdf",
+        "req_a_doc_type": "PDF",
+        "req_a_source_location": "p.1",
+        "req_a_source_req_id": "SFR-001",
+        "req_b_doc_name": "rfp-review-demo.pdf",
+        "req_b_doc_type": "PDF",
+        "req_b_source_location": "p.1",
+        "req_b_source_req_id": "SFR-002",
+        "pred_label": "유사·관련",
+        "pred_reason": "A는 로그인 시 비밀번호와 일회용 인증번호 확인을 요구하고, B는 이중 인증을 적용한다. 이중 인증은 비밀번호와 일회용 인증번호의 조합으로 구체화된다.",
+        "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 확인 / B: 비밀번호 + 일회용 인증번호 이중 인증",
+        "status": "ok",
+        "error": "",
+        "raw_response": "{\"label\": \"유사·관련\", \"reason\": \"A는 로그인 시 비밀번호와 일회용 인증번호 확인을 요구하고, B는 이중 인증을 적용한다. 이중 인증은 비밀번호와 일회용 인증번호의 조합으로 구체화된다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 확인 / B: 비밀번호 + 일회용 인증번호 이중 인증\"}",
+        "input_tokens": 476,
+        "output_tokens": 106,
+        "batch_elapsed_seconds": 7.292
+      },
+      {
+        "case_id": "DOC-000002",
+        "req_a_id": "REQ-001",
+        "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+        "req_b_id": "REQ-003",
+        "req_b_text": "접속 이력은 1년간 보관해야 한다.",
+        "split": "",
+        "req_a_doc_name": "rfp-review-demo.pdf",
+        "req_a_doc_type": "PDF",
+        "req_a_source_location": "p.1",
+        "req_a_source_req_id": "SFR-001",
+        "req_b_doc_name": "rfp-review-demo.pdf",
+        "req_b_doc_type": "PDF",
+        "req_b_source_location": "p.1",
+        "req_b_source_req_id": "SER-001",
+        "pred_label": "유사·관련",
+        "pred_reason": "A는 로그인 시 비밀번호와 인증번호 확인을 요구하고, B는 접속 이력의 보관 기간을 명시한다. 두 요구사항은 시스템의 보안 및 사용자 관리에 대한 서로 다른 조건이다.",
+        "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 확인 / B: 1년간 접속 이력 보관",
+        "status": "ok",
+        "error": "",
+        "raw_response": "{\"label\": \"유사·관련\", \"reason\": \"A는 로그인 시 비밀번호와 인증번호 확인을 요구하고, B는 접속 이력의 보관 기간을 명시한다. 두 요구사항은 시스템의 보안 및 사용자 관리에 대한 서로 다른 조건이다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 확인 / B: 1년간 접속 이력 보관\"}",
+        "input_tokens": 462,
+        "output_tokens": 104,
+        "batch_elapsed_seconds": 7.292
+      },
+      {
+        "case_id": "DOC-000003",
+        "req_a_id": "REQ-001",
+        "req_a_text": "시스템은 로그인 시 비밀번호와 일회용 인증번호를 확인해야 한다.",
+        "req_b_id": "REQ-004",
+        "req_b_text": "접속 이력은 3년간 보관해야 한다.",
+        "split": "",
+        "req_a_doc_name": "rfp-review-demo.pdf",
+        "req_a_doc_type": "PDF",
+        "req_a_source_location": "p.1",
+        "req_a_source_req_id": "SFR-001",
+        "req_b_doc_name": "rfp-review-demo.pdf",
+        "req_b_doc_type": "PDF",
+        "req_b_source_location": "p.2",
+        "req_b_source_req_id": "SER-002",
+        "pred_label": "유사·관련",
+        "pred_reason": "A는 로그인 시 비밀번호와 일회용 인증번호 확인을 요구하고, B는 접속 이력의 보관 기간을 명시한다. 두 요구사항은 서로 다른 기능을 수행하며, 서로 다른 조건을 적용한다.",
+        "pred_diff_conditions": "A: 비밀번호 + 일회용 인증번호 확인 / B: 접속 이력 보관 기간 3년",
+        "status": "ok",
+        "error": "",
+        "raw_response": "{\"label\": \"유사·관련\", \"reason\": \"A는 로그인 시 비밀번호와 일회용 인증번호 확인을 요구하고, B는 접속 이력의 보관 기간을 명시한다. 두 요구사항은 서로 다른 기능을 수행하며, 서로 다른 조건을 적용한다.\", \"diff_conditions\": \"A: 비밀번호 + 일회용 인증번호 확인 / B: 접속 이력 보관 기간 3년\"}",
+        "input_tokens": 462,
+        "output_tokens": 105,
+        "batch_elapsed_seconds": 7.292
+      }
+    ]
+  },
+  "rfp-reason-first.json": {
+    "runs": {
+      "base_reason_first": {
+        "total": 27,
+        "incorrect": [
+          {
+            "id": "DOC-000005",
+            "expected": "무관",
+            "actual": "",
+            "status": "error"
+          },
+          {
+            "id": "DOC-000010",
+            "expected": "유사·관련",
+            "actual": "중복",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-01",
+            "expected": "중복",
+            "actual": "무관",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-02",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-03",
+            "expected": "중복",
+            "actual": "무관",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-04",
+            "expected": "중복",
+            "actual": "무관",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-07",
+            "expected": "유사·관련",
+            "actual": "중복",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-08",
+            "expected": "유사·관련",
+            "actual": "중복",
+            "status": "ok"
+          }
+        ],
+        "seconds": 44.557
+      },
+      "base_reason_first_fewshot": {
+        "total": 27,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DOC-000010",
+            "expected": "유사·관련",
+            "actual": "무관",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-01",
+            "expected": "중복",
+            "actual": "무관",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-02",
+            "expected": "중복",
+            "actual": "무관",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-03",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-04",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 24.658
+      },
+      "adapter_reason_first_fewshot": {
+        "total": 27,
+        "incorrect": [
+          {
+            "id": "DOC-000001",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-01",
+            "expected": "중복",
+            "actual": "무관",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-03",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "id": "DEV-04",
+            "expected": "중복",
+            "actual": "유사·관련",
+            "status": "ok"
+          }
+        ],
+        "seconds": 38.614
+      }
+    }
+  }
+}

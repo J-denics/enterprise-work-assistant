@@ -18,6 +18,7 @@ from tempfile import TemporaryDirectory
 from src.inference import (InferenceConfig, LABELS, PAIR_FIELDS, RELATION_MAX_NEW_TOKENS, SOURCE_FIELDS,
                            SPREADSHEET_ERRORS, RequirementClassifier, validate_pair)
 from src.grouping import build_groups
+from src.decision_policy import POLICIES, FULL_COMPARISON_POLICIES
 from src.summarization import summarize_group
 
 GROUP_FIELDS = ("group_id", "group_name", "summary", "req_ids", "diff_conditions", "source_locations")
@@ -99,7 +100,8 @@ def analyze_requirements(requirements: list[dict], classifier, progress_callback
     rows = validate_requirements(requirements)
     pairs = make_pairs(rows)
     records, warnings = [], []
-    use_relations = not detailed_pairs and callable(getattr(classifier, "predict_relations", None))
+    needs_comparison = getattr(getattr(classifier, "config", None), "decision_policy", "legacy") in FULL_COMPARISON_POLICIES
+    use_relations = not (detailed_pairs or needs_comparison) and callable(getattr(classifier, "predict_relations", None))
     batch_predictor = (classifier.predict_relations if use_relations else getattr(classifier, "predict_pairs", None))
     method = "predict_relations" if use_relations else "predict_pairs" if callable(batch_predictor) else "predict_pair"
     configured_output_limit = getattr(getattr(classifier, "config", None), "max_new_tokens", None)
@@ -134,6 +136,12 @@ def analyze_requirements(requirements: list[dict], classifier, progress_callback
     failed = sum(row["status"] != "ok" for row in records)
     if failed:
         warnings.append(f"{failed}개 쌍의 관계를 판정하지 못했습니다. 해당 관계를 무관으로 처리하거나 그룹 연결에 사용하지 않았습니다.")
+    review_failed = sum(row.get("semantic_review", {}).get("status") == "failed_kept_primary" for row in records)
+    if review_failed:
+        warnings.append(f"{review_failed}개 쌍의 추가 검토에 실패해 1차 판정을 유지했습니다. 해당 결과는 양방향 검토를 완료한 판정이 아닙니다.")
+    equivalence_failed = sum(row.get("equivalence_review", {}).get("status") == "failed_kept_v2" for row in records)
+    if equivalence_failed:
+        warnings.append(f"{equivalence_failed}개 쌍의 동등성 추가 검토에 실패해 이전 의미·업무 흐름 판정을 유지했습니다. 해당 결과는 동등성 확인을 완료한 판정이 아닙니다.")
     grouping_started = time.perf_counter()
     clusters = build_groups(rows, records)
     grouping_seconds = time.perf_counter() - grouping_started
@@ -225,6 +233,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True, help="결과 JSON (그룹 CSV도 함께 저장)")
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--merge-adapter", action="store_true", help="쌍 비교 동안 Adapter 병합 가속 사용")
+    parser.add_argument("--decision-policy", choices=POLICIES, default="legacy")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--max-input-tokens", type=int, default=4096)
@@ -254,7 +263,7 @@ def main(argv=None):
             classifier = RequirementClassifier(InferenceConfig(
                 adapter=args.adapter, device=args.device, local_files_only=not args.allow_download,
                 max_input_tokens=args.max_input_tokens, max_new_tokens=args.max_new_tokens,
-                merge_adapter=args.merge_adapter))
+                merge_adapter=args.merge_adapter, decision_policy=args.decision_policy))
         report = analyze_requirements(requirements, classifier, batch_size=args.batch_size,
                                       detailed_pairs=args.detailed_pairs,
                                       progress_callback=lambda done, total: print(f"비교 {done}/{total}", file=sys.stderr, flush=True))

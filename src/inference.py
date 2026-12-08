@@ -16,6 +16,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from src.decision_policy import POLICIES, FULL_COMPARISON_POLICIES, apply_policy, policy_hash
+from src.semantic_policy import RELATION_LABELS
+from src.time_normalization import (normalize_time, contains_business_days, different_explicit_time_anchors,
+                                    VERSION as TIME_NORMALIZATION_VERSION)
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = "Qwen/Qwen3-1.7B"
 DEFAULT_REVISION = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
@@ -58,6 +63,7 @@ class InferenceConfig:
     seed: int = 42
     adapter: Path | None = None
     merge_adapter: bool = False
+    decision_policy: str = "legacy"
 
     def __post_init__(self):
         if self.device not in {"cuda", "cpu"}:
@@ -68,6 +74,8 @@ class InferenceConfig:
             raise ValueError("seed는 0 이상 2**32 미만이어야 합니다.")
         if type(self.merge_adapter) is not bool:
             raise ValueError("merge_adapter는 참 또는 거짓이어야 합니다.")
+        if self.decision_policy not in POLICIES:
+            raise ValueError("알 수 없는 판정 정책입니다.")
 
     @property
     def resolved_revision(self):
@@ -206,6 +214,40 @@ def parse_prediction(text: str) -> dict[str, str]:
     }
 
 
+def parse_equivalence_prediction(text: str) -> dict:
+    value = json.loads(text, object_pairs_hook=_unique_keys)
+    if not isinstance(value, dict) or set(value) != {"reason", "same_obligation", "differences"}:
+        raise ValueError("동등성 검토에는 reason, same_obligation, differences가 필요합니다.")
+    if type(value["same_obligation"]) is not bool or not isinstance(value["reason"], str) or not value["reason"].strip():
+        raise ValueError("동등성 검토의 근거 또는 의무 판정 형식이 잘못되었습니다.")
+    differences = value["differences"]
+    if not isinstance(differences, list) or any(not isinstance(item, str) or not item.strip() for item in differences):
+        raise ValueError("조건 차이는 비어 있지 않은 문자열의 배열이어야 합니다.")
+    equivalent = value["same_obligation"] and not differences
+    # A failed equivalence hypothesis does not assign a relationship label.
+    return {"pred_label": "중복" if equivalent else "", "pred_reason": value["reason"],
+            "pred_diff_conditions": " / ".join(differences) or "없음", "equivalent": equivalent, **value}
+
+
+def parse_semantic_prediction(text: str) -> dict[str, str]:
+    """Map a model-selected relationship kind; never infer labels from keywords."""
+    try:
+        value = json.loads(text.strip(), object_pairs_hook=_unique_keys)
+    except (ValueError, TypeError) as error:
+        raise ValueError(f"모델 응답이 올바른 JSON이 아닙니다: {error}") from error
+    fields = {"reason", "diff_conditions", "relation_kind"}
+    if not isinstance(value, dict) or set(value) != fields:
+        raise ValueError("모델 응답에는 reason, diff_conditions, relation_kind 세 필드가 필요합니다.")
+    if any(not isinstance(value[key], str) or not value[key].strip() for key in fields):
+        raise ValueError("모델 응답 필드는 비어 있지 않은 문자열이어야 합니다.")
+    value = {key: item.strip() for key, item in value.items()}
+    kind = value["relation_kind"]
+    if kind not in RELATION_LABELS:
+        raise ValueError(f"허용되지 않은 관계 유형: {kind!r}")
+    return {"pred_label": RELATION_LABELS[kind], "pred_reason": value["reason"],
+            "pred_diff_conditions": value["diff_conditions"], "relation_kind": kind}
+
+
 def parse_relation_prefix(text: str) -> str | None:
     """Accept only a complete first JSON label field followed by its comma.
 
@@ -336,6 +378,32 @@ class RequirementClassifier:
             "relation_generation": {"do_sample": False, "max_prefix_tokens": RELATION_MAX_NEW_TOKENS,
                                     "response_format": "label_prefix", "fallback": "full_json"},
         }
+        self.metadata["decision_policy"] = self.config.decision_policy
+        self.metadata["inference_instructions_sha256"] = policy_hash(self.config.decision_policy, SYSTEM_PROMPT)
+        if self.config.decision_policy in FULL_COMPARISON_POLICIES:
+            self.metadata["prompt_version"] = "rfp-" + self.config.decision_policy.replace("_", "-")
+            self.metadata["generation"].update(do_sample=False)
+            self.metadata["relation_generation"] = {
+                "do_sample": False, "response_format": "full_json", "reason_before_label": True,
+                "max_new_tokens": self.config.max_new_tokens, "early_label_stopping": False,
+            }
+            if self.config.decision_policy in ("function_v2", "function_v3"):
+                self.metadata["relation_generation"].update(
+                    response_format="reviewed_json", reason_before_relation_kind=True,
+                    label_source="primary_v1_with_bidirectional_review",
+                    review_directions=2, max_generation_passes=3,
+                    duplicate_rule="both_reviews_equivalent",
+                    direct_link_rule="either_review_direct_link",
+                    malformed_review="keep_primary_and_record_failure")
+            if self.config.decision_policy == "function_v3":
+                self.metadata["relation_generation"].update(
+                    label_source="v2_with_counterexample_equivalence_review", max_generation_passes=5,
+                    equivalence_review_batch_size=1, equivalence_rule="both_valid_same_obligation_empty_differences",
+                    normalization_version=TIME_NORMALIZATION_VERSION, normalization_scope="equivalence_comparison_only",
+                    malformed_equivalence_review="keep_v2_and_record_failure")
+
+    def _messages(self, pair: dict, policy: str | None = None) -> list[dict]:
+        return apply_policy(build_messages(pair), policy or self.config.decision_policy)
 
     @property
     def is_usable(self):
@@ -355,6 +423,8 @@ class RequirementClassifier:
                 yield
 
     def predict_pair(self, pair: dict) -> dict:
+        if self.config.decision_policy in FULL_COMPARISON_POLICIES:
+            return self.predict_pairs([pair], batch_size=1)[0]
         with self.classification_session():
             return self._predict_pair(pair)
 
@@ -368,7 +438,7 @@ class RequirementClassifier:
         started = time.perf_counter()
         try:
             text = self.tokenizer.apply_chat_template(
-                build_messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False,
+                self._messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False,
             )
             # 긴 본문을 조용히 자르지 않고 해당 사례의 오류로 남깁니다.
             inputs = self.tokenizer(text, return_tensors="pt", add_special_tokens=False, truncation=False)
@@ -422,6 +492,9 @@ class RequirementClassifier:
         Group summaries continue to use complete source requirements. Call
         predict_pairs when the generated per-pair reason/difference is required.
         """
+        if self.config.decision_policy in FULL_COMPARISON_POLICIES:
+            # The judgment follows the evidence; prefix-only stopping is not valid here.
+            return self.predict_pairs(pairs, batch_size=batch_size)
         if type(batch_size) is not int or batch_size < 1:
             raise ValueError("batch_size는 1 이상의 정수여야 합니다.")
         pairs = [validate_pair(pair) for pair in pairs]
@@ -445,7 +518,7 @@ class RequirementClassifier:
         prompts, indices = [], []
         for index, pair in enumerate(pairs):
             prompt = self.tokenizer.apply_chat_template(
-                build_messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False)
+                self._messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False)
             count = len(self.tokenizer.encode(prompt, add_special_tokens=False))
             records[index]["input_tokens"] = count
             # Match detailed mode's input/context validation; never truncate a source.
@@ -531,6 +604,121 @@ class RequirementClassifier:
         return records
 
     def _predict_batch(self, pairs: list[dict]) -> list[dict]:
+        if self.config.decision_policy == "function_v3":
+            return self._predict_equivalence_batch(pairs)
+        if self.config.decision_policy == "function_v2":
+            return self._predict_semantic_batch(pairs)
+        return self._generate_batch(pairs, self.config.decision_policy)
+
+    def _predict_equivalence_batch(self, pairs: list[dict]) -> list[dict]:
+        started = time.perf_counter()
+        rows = self._predict_semantic_batch(pairs)
+        snapshot_keys = ("pred_label", "pred_reason", "pred_diff_conditions", "status", "error", "raw_response",
+                         "decision_source", "decision_evidence_order", "diff_conditions_source", "response_format",
+                         "input_tokens", "output_tokens", "batch_elapsed_seconds")
+        for pair, row in zip(pairs, rows, strict=True):
+            review = {"v2_prediction": {key: row[key] for key in snapshot_keys if key in row}}
+            row["equivalence_review"] = review
+            semantic = row.get("semantic_review", {})
+            if row["status"] != "ok":
+                review["status"] = "primary_failed"
+                continue
+            if row["pred_label"] == "중복":
+                review["status"] = "already_duplicate"
+                continue
+            if any(contains_business_days(pair[f"req_{side}_text"]) for side in ("a", "b")):
+                review["status"] = "calendar_context_kept_v2"
+                continue
+            if different_explicit_time_anchors(pair["req_a_text"], pair["req_b_text"]):
+                review["status"] = "time_anchor_kept_v2"
+                continue
+            if semantic.get("status") != "complete" or not any(
+                    semantic.get(direction, {}).get("relation_kind") in {"equivalent", "overlap", "direct_link"}
+                    for direction in ("forward", "reverse")):
+                review["status"] = "not_candidate"
+                continue
+            reverse = dict(pair)
+            for key in ("id", "text", *SOURCE_FIELDS):
+                for a, b in (("a", "b"), ("b", "a")):
+                    if f"req_{b}_{key}" in pair:
+                        reverse[f"req_{a}_{key}"] = pair[f"req_{b}_{key}"]
+                    else:
+                        reverse.pop(f"req_{a}_{key}", None)
+            for direction, input_pair in (("forward", pair), ("reverse", reverse)):
+                stage = self._generate_batch([input_pair], "function_v3")[0]
+                review[direction] = {key: value for key, value in stage.items() if not key.startswith("req_")}
+                review[direction].update(req_a_id=input_pair["req_a_id"], req_b_id=input_pair["req_b_id"],
+                                         normalized_a=normalize_time(input_pair["req_a_text"]),
+                                         normalized_b=normalize_time(input_pair["req_b_text"]))
+                for key in ("input_tokens", "output_tokens"):
+                    row[key] = row.get(key, 0) + stage.get(key, 0)
+                if stage["status"] != "ok":
+                    review["status"] = "failed_kept_v2"
+                    break
+                if not stage["equivalent"]:
+                    review["status"] = "not_equivalent" if direction == "forward" else "disagreed"
+                    break
+            else:
+                forward = review["forward"]
+                row.update(pred_label="중복", pred_reason=forward["pred_reason"], pred_diff_conditions="없음",
+                           raw_response=forward["raw_response"], decision_source="counterexample_equivalent",
+                           decision_evidence_order="forward", diff_conditions_source="equivalence_decision")
+                review["status"] = "confirmed"
+        elapsed = round(time.perf_counter() - started, 3)
+        for row in rows:
+            row["batch_elapsed_seconds"] = elapsed
+        return rows
+
+    def _predict_semantic_batch(self, pairs: list[dict]) -> list[dict]:
+        started = time.perf_counter()
+        primary = self._generate_batch(pairs, "function_v1")
+        valid = [i for i, row in enumerate(primary) if row["status"] == "ok"]
+        if not valid:
+            return primary
+        selected = [pairs[i] for i in valid]
+        reversed_pairs = []
+        for pair in selected:
+            swapped = dict(pair)
+            for key in ("id", "text", *SOURCE_FIELDS):
+                for a, b in (("a", "b"), ("b", "a")):
+                    if f"req_{b}_{key}" in pair:
+                        swapped[f"req_{a}_{key}"] = pair[f"req_{b}_{key}"]
+                    else:
+                        swapped.pop(f"req_{a}_{key}", None)
+            reversed_pairs.append(swapped)
+        forward = self._generate_batch(selected, "function_v2")
+        backward = self._generate_batch(reversed_pairs, "function_v2")
+        evidence_keys = ("req_a_id", "req_b_id", "pred_label", "pred_reason", "pred_diff_conditions",
+                         "status", "error", "raw_response", "relation_kind", "input_tokens", "output_tokens")
+        for index, first, second in zip(valid, forward, backward, strict=True):
+            row = primary[index]
+            base = {key: row[key] for key in evidence_keys if key in row}
+            review = {"primary": base,
+                      "forward": {key: first[key] for key in evidence_keys if key in first},
+                      "reverse": {key: second[key] for key in evidence_keys if key in second}}
+            row.update(semantic_review=review, decision_source="primary_v1")
+            complete = first["status"] == second["status"] == "ok"
+            review["status"] = "complete" if complete else "failed_kept_primary"
+            if complete and row["pred_label"] != "중복":
+                if first["relation_kind"] == second["relation_kind"] == "equivalent":
+                    row.update(pred_label="중복", pred_reason=first["pred_reason"], pred_diff_conditions="없음",
+                               raw_response=first["raw_response"], decision_source="bidirectional_equivalent",
+                               diff_conditions_source="equivalence_decision")
+                elif "direct_link" in (first["relation_kind"], second["relation_kind"]):
+                    linked = first if first["relation_kind"] == "direct_link" else second
+                    row.update(pred_label="유사·관련", pred_reason=linked["pred_reason"],
+                               pred_diff_conditions=linked["pred_diff_conditions"], raw_response=linked["raw_response"],
+                               decision_source="explicit_direct_link",
+                               decision_evidence_order="forward" if linked is first else "reverse")
+            for key in ("input_tokens", "output_tokens"):
+                row[key] = sum(stage.get(key, 0) for stage in (base, first, second))
+            row["response_format"] = "reviewed_json"
+        elapsed = round(time.perf_counter() - started, 3)
+        for row in primary:
+            row["batch_elapsed_seconds"] = elapsed
+        return primary
+
+    def _generate_batch(self, pairs: list[dict], policy: str) -> list[dict]:
         import torch
 
         started = time.perf_counter()
@@ -539,7 +727,7 @@ class RequirementClassifier:
         prompts, indices = [], []
         for index, pair in enumerate(pairs):
             prompt = self.tokenizer.apply_chat_template(
-                build_messages(pair), tokenize=False, add_generation_prompt=True, enable_thinking=False)
+                self._messages(pair, policy), tokenize=False, add_generation_prompt=True, enable_thinking=False)
             count = len(self.tokenizer.encode(prompt, add_special_tokens=False))
             records[index]["input_tokens"] = count
             if (count > self.config.max_input_tokens
@@ -573,7 +761,9 @@ class RequirementClassifier:
                     try:
                         if len(tokens) >= self.config.max_new_tokens and tokens[-1] not in eos_ids:
                             raise ValueError("출력이 토큰 상한에 도달했습니다. 출력 토큰 제한을 늘려주세요.")
-                        row.update(parse_prediction(row["raw_response"]), status="ok")
+                        parser = {"function_v2": parse_semantic_prediction,
+                                  "function_v3": parse_equivalence_prediction}.get(policy, parse_prediction)
+                        row.update(parser(row["raw_response"]), status="ok")
                     except ValueError as error:
                         row["error"] = str(error)
             except RuntimeError as error:
@@ -674,6 +864,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--adapter", type=Path, help="src.train으로 저장한 Adapter 폴더")
     parser.add_argument("--merge-adapter", action="store_true", help="쌍 비교 중 Adapter를 병합하고 종료 시 기본 가중치를 복원")
+    parser.add_argument("--decision-policy", choices=POLICIES, default="legacy",
+                        help="function_v1/v2는 비교 근거를 먼저 생성하며, v2는 동등성·직접 연결 유형도 구분합니다")
     args = parser.parse_args(argv)
     if args.check_env:
         info = environment_info(args.device)
@@ -691,7 +883,7 @@ def main(argv: list[str] | None = None) -> int:
             model_id=args.model, revision=args.revision, device=args.device,
             cache_dir=args.cache_dir, local_files_only=args.local_files_only,
             max_input_tokens=args.max_input_tokens, max_new_tokens=args.max_new_tokens, seed=args.seed,
-            adapter=args.adapter, merge_adapter=args.merge_adapter,
+            adapter=args.adapter, merge_adapter=args.merge_adapter, decision_policy=args.decision_policy,
         )
         print(f"모델 로딩: {config.model_id} / {config.device}", file=sys.stderr, flush=True)
         classifier = RequirementClassifier(config)

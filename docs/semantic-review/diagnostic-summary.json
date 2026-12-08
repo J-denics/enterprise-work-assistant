@@ -1,0 +1,698 @@
+{
+  "rfp_v2_candidates": {
+    "v1": {
+      "document": {
+        "total": 15,
+        "correct": 14,
+        "errors": 0,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.5555555555555555,
+        "per_class": {
+          "중복": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "유사·관련": {
+            "support": 1,
+            "correct": 1,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 13,
+            "correct": 13,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DOC-000001",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ]
+      },
+      "known_regressions": {
+        "total": 28,
+        "correct": 20,
+        "errors": 0,
+        "accuracy": 0.7142857142857143,
+        "macro_f1": 0.6564102564102564,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 2,
+            "f1": 0.4
+          },
+          "유사·관련": {
+            "support": 11,
+            "correct": 10,
+            "f1": 0.7692307692307693
+          },
+          "무관": {
+            "support": 9,
+            "correct": 8,
+            "f1": 0.8
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-03",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-04",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-03",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-04",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-16",
+            "expected": "무관",
+            "predicted": "유사·관련",
+            "status": "ok"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "document": {
+        "total": 15,
+        "correct": 13,
+        "errors": 0,
+        "accuracy": 0.8666666666666667,
+        "macro_f1": 0.32098765432098764,
+        "per_class": {
+          "중복": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "유사·관련": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "무관": {
+            "support": 13,
+            "correct": 13,
+            "f1": 0.9629629629629629
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DOC-000001",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "DOC-000010",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ]
+      },
+      "known_regressions": {
+        "total": 28,
+        "correct": 21,
+        "errors": 0,
+        "accuracy": 0.75,
+        "macro_f1": 0.7579365079365079,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 6,
+            "f1": 0.8571428571428571
+          },
+          "유사·관련": {
+            "support": 11,
+            "correct": 6,
+            "f1": 0.6666666666666666
+          },
+          "무관": {
+            "support": 9,
+            "correct": 9,
+            "f1": 0.75
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-05",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-07",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-13",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-14",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "rfp_v2_structured": {
+    "adapter": {
+      "document": {
+        "total": 15,
+        "correct": 14,
+        "errors": 1,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.6666666666666666,
+        "per_class": {
+          "중복": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "유사·관련": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          },
+          "무관": {
+            "support": 13,
+            "correct": 13,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DOC-000001",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          }
+        ]
+      },
+      "known_regressions": {
+        "total": 28,
+        "correct": 16,
+        "errors": 7,
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.5702377569385243,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 1,
+            "f1": 0.2222222222222222
+          },
+          "유사·관련": {
+            "support": 11,
+            "correct": 6,
+            "f1": 0.7058823529411765
+          },
+          "무관": {
+            "support": 9,
+            "correct": 9,
+            "f1": 0.782608695652174
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-02",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "DEV-03",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "DEV-04",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "DEV-06",
+            "expected": "유사·관련",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "VAL-03",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "VAL-04",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "VAL-05",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-07",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-08",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-14",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ]
+      }
+    },
+    "base": {
+      "document": {
+        "total": 15,
+        "correct": 14,
+        "errors": 1,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.6666666666666666,
+        "per_class": {
+          "중복": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "유사·관련": {
+            "support": 1,
+            "correct": 1,
+            "f1": 1.0
+          },
+          "무관": {
+            "support": 13,
+            "correct": 13,
+            "f1": 1.0
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DOC-000001",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          }
+        ]
+      },
+      "known_regressions": {
+        "total": 28,
+        "correct": 17,
+        "errors": 3,
+        "accuracy": 0.6071428571428571,
+        "macro_f1": 0.5938596491228071,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 2,
+            "f1": 0.4
+          },
+          "유사·관련": {
+            "support": 11,
+            "correct": 6,
+            "f1": 0.631578947368421
+          },
+          "무관": {
+            "support": 9,
+            "correct": 9,
+            "f1": 0.75
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-02",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-03",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "DEV-04",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "DEV-05",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-01",
+            "expected": "중복",
+            "predicted": "",
+            "status": "error"
+          },
+          {
+            "case_id": "VAL-02",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-06",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-08",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-14",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-15",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "rfp_v2_criteria": {
+    "criteria": {
+      "document": {
+        "total": 15,
+        "correct": 13,
+        "errors": 0,
+        "accuracy": 0.8666666666666667,
+        "macro_f1": 0.32098765432098764,
+        "per_class": {
+          "중복": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "유사·관련": {
+            "support": 1,
+            "correct": 0,
+            "f1": 0.0
+          },
+          "무관": {
+            "support": 13,
+            "correct": 13,
+            "f1": 0.9629629629629629
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DOC-000001",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "DOC-000010",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ]
+      },
+      "known_regressions": {
+        "total": 28,
+        "correct": 16,
+        "errors": 0,
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.5620915032679739,
+        "per_class": {
+          "중복": {
+            "support": 8,
+            "correct": 4,
+            "f1": 0.6666666666666666
+          },
+          "유사·관련": {
+            "support": 11,
+            "correct": 3,
+            "f1": 0.35294117647058826
+          },
+          "무관": {
+            "support": 9,
+            "correct": 9,
+            "f1": 0.6666666666666666
+          }
+        },
+        "incorrect": [
+          {
+            "case_id": "DEV-01",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-02",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-04",
+            "expected": "중복",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-05",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-07",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "DEV-08",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-02",
+            "expected": "중복",
+            "predicted": "유사·관련",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-05",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-06",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-07",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-08",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          },
+          {
+            "case_id": "VAL-13",
+            "expected": "유사·관련",
+            "predicted": "무관",
+            "status": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "rfp_v2_confirm": {
+    "document": {
+      "total": 15,
+      "correct": 15,
+      "errors": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "중복": {
+          "support": 1,
+          "correct": 1,
+          "f1": 1.0
+        },
+        "유사·관련": {
+          "support": 1,
+          "correct": 1,
+          "f1": 1.0
+        },
+        "무관": {
+          "support": 13,
+          "correct": 13,
+          "f1": 1.0
+        }
+      },
+      "incorrect": []
+    },
+    "known_regressions": {
+      "total": 28,
+      "correct": 24,
+      "errors": 0,
+      "accuracy": 0.8571428571428571,
+      "macro_f1": 0.8562711125640187,
+      "per_class": {
+        "중복": {
+          "support": 8,
+          "correct": 6,
+          "f1": 0.8571428571428571
+        },
+        "유사·관련": {
+          "support": 11,
+          "correct": 10,
+          "f1": 0.8695652173913043
+        },
+        "무관": {
+          "support": 9,
+          "correct": 8,
+          "f1": 0.8421052631578947
+        }
+      },
+      "incorrect": [
+        {
+          "case_id": "DEV-01",
+          "expected": "중복",
+          "predicted": "무관",
+          "status": "ok"
+        },
+        {
+          "case_id": "VAL-01",
+          "expected": "중복",
+          "predicted": "유사·관련",
+          "status": "ok"
+        },
+        {
+          "case_id": "VAL-15",
+          "expected": "유사·관련",
+          "predicted": "무관",
+          "status": "ok"
+        },
+        {
+          "case_id": "VAL-16",
+          "expected": "무관",
+          "predicted": "유사·관련",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "note": "Exploratory candidates on known data only. Some use different adapter/batch settings; final comparisons are evaluation.json."
+}

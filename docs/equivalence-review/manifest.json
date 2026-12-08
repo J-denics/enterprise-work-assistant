@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-08",
+  "repository_baseline": "acc2993",
+  "tests_passed": 192,
+  "test_command": "python -m unittest discover -s tests",
+  "hash_policy": "UTF-8 text with LF normalization; JPEG binary",
+  "policy_sha256": {
+    "function_v1": "5c6d7cc1f9d2a1e513f0f66f5efd653ed15f8b24c5b3643c8f4d40e0334ac1a0",
+    "function_v2": "db1b87ec81f1977a19c76079fe1aefe4db46eedd182279027920f3277af57526",
+    "function_v3": "727154ee3a60fbdebfc993946b957c0e6ec6b65e7039357479e0b4986efcd9a7"
+  },
+  "raw_browser_result_sha256": "206d5a7445d664ebcecb0f414b6db450c0d6121f63184a61834dedc1dfd32c1f",
+  "browser_path_redactions": [
+    "run.model.adapter",
+    "run.model.adapter_training.dataset"
+  ],
+  "validation_scope": "All evaluated synthetic sets became development regressions after two guard revisions. No unused independent final holdout. See README for each execution version.",
+  "files": {
+    "docs/equivalence-review/browser-analysis.json": "3ccf9f9c7b926d146d79d8a792f16a9285584c8e0a2f67b845ad98a250aa5586",
+    "docs/equivalence-review/calendar-guard/evaluation.json": "b3c6a07ab8285cd3fb20abc714112515b73a86ed3d7ce053eae74084d77467bb",
+    "docs/equivalence-review/candidate-analysis.json": "34c7580681470b53f9a165be7708c48e5edf5c19f908190f3b8a99f1557d12bb",
+    "docs/equivalence-review/candidate-evaluation.json": "36bd1481b526f7beff8d47915416804fd9c9c29e8a63327247736d0f5705542f",
+    "docs/equivalence-review/comparison-summary.json": "de28ac3ba9b1042d02d00efda9195da74de200d3f840db5e6e9102b0bf9a0ae2",
+    "docs/equivalence-review/diagnostic-summary.json": "1447976d7b6a5a2f663bb509a4c052e60bb782e600060b3580a7060cfb425879",
+    "docs/equivalence-review/final/evaluation.json": "60b8b8ffdabe4c89513a3a48db5ddec4d52cc8aa3c2f412082b070e71a32d17d",
+    "docs/equivalence-review/guard-applicability.json": "ac171b4451508ee15ca30e64f5ab15c6559e6b98888e50874120be831d0581c4",
+    "docs/equivalence-review/login-duplicate.jpg": "cd82e77ef17c88c0ac2b7c0c1e182fb93c8b469fcfda480135a9e023ce1e1d25",
+    "docs/equivalence-review/README.md": "d6377f7c8bba3f2195e88d1551ebbc8911e62eb1846fd108a1974b6dc7533cdf",
+    "examples/relation-v3-guard-validation.json": "518b667893eb6f0db373b86bc7b07bcda10c89fdb6ba5285cb515b8fcac748dc",
+    "examples/relation-v3-validation.json": "04e184824ef5438206967166425e854e73c7cfae5b13142d343fb0b16fdb558b",
+    "guide_app.md": "d2fb2689f40828832120e93219de3709098b3698dbf14e494db8c5a1c2eca663",
+    "guide_inference.md": "1fc0862e00fb1de1cba71e9d9bc6e7cccf8592b888a908654b422f36bf30c679",
+    "README.md": "5ab3698d93e24f86808942d5c436bd4a231c3a52c39118ed4f7f48f064440542",
+    "scripts/evaluate_equivalence_policy.py": "7653330c95bb9eddb809754e1f47366a5f2eba94cb052195afb9b538b9aef6c9",
+    "src/analysis.py": "2d6dd39eb876289efa0e22b7607ece96b94631530e0961d611cec008b99559ca",
+    "src/app.py": "416c5a2639a9e0a67e1b2f82a51427238b584b5e9b04acbd489139d897d2c6a1",
+    "src/decision_policy.py": "b9a6090b0010232757992d97c9f71fdc9096dae89b40007e525a1363b577e0e4",
+    "src/equivalence_policy.py": "53799356ae76bd4579bd3743369ff87e05dfea4e02fb6db2d8bf244df72f430a",
+    "src/inference.py": "7d869864ef07e4f05561d326ea3da4db4650fbfbb7a3ecf5b833e70f5e74f739",
+    "src/result_view.py": "c1cacc6b39e89df65ac06fa0678d9a98fe34d48ffb4a8fb39f926e64a0e570e3",
+    "src/time_normalization.py": "4aca55aaa03c7435264ca13ead8c850d429e5ce9266a70dd07879f6232504110",
+    "tests/test_analysis.py": "9fb68bde9c02f5b1bab5c58d603708583f342bc14e8a810f29462e48d1e2b9af",
+    "tests/test_app.py": "fc4321624816decaa35d34dd714f715d86501d7f7a72716bba338da4c520d1cc",
+    "tests/test_decision_policy.py": "3a7a1912d4c84cdef48139b4cc30d28efe7596b9941d02956ae97696be5430a0",
+    "tests/test_equivalence_review.py": "3755c630dda25b8be617deb563d485a4ba86230c1450db6c0a92630e340349b7",
+    "tests/test_result_view.py": "4e2e3d416e69a607dee43234a0c84b8b413ce3d0752e6aca747522963cb36053",
+    "tests/test_time_normalization.py": "9713420fbc468fd0492ede98965e8d2533710850c5af734e21b3a0894b68c342"
+  }
+}

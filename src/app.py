@@ -4,6 +4,7 @@ import gc
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -18,9 +19,12 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.document_parser import parse_rfp
+from src.decision_policy import FULL_COMPARISON_POLICIES
 
-LATEST_ADAPTER = PROJECT_ROOT / "artifacts" / "rfp3-qlora-relabelled-20261127" / "adapter"
-PREVIOUS_ADAPTER = PROJECT_ROOT / "artifacts" / "rfp3-qlora-20261127" / "adapter"
+MODEL_ROOT = Path(os.environ.get("REQCHECK_MODEL_ROOT", PROJECT_ROOT)).expanduser().resolve()
+MODEL_CACHE = MODEL_ROOT / ".cache" / "huggingface" / "hub"
+LATEST_ADAPTER = MODEL_ROOT / "artifacts" / "rfp3-qlora-relabelled-20261127" / "adapter"
+PREVIOUS_ADAPTER = MODEL_ROOT / "artifacts" / "rfp3-qlora-20261127" / "adapter"
 COMPARISON_PATH = LATEST_ADAPTER.parent / "evaluation" / "comparison.json"
 BASE_MODEL_LABEL = "기본 모델"
 LATEST_MODEL_LABEL = "최신 라벨 학습 모델"
@@ -66,6 +70,13 @@ def available_models() -> dict[str, dict]:
         if info is not None:
             models[key] = {"label": label, "adapter": adapter, "training": info}
     models["base"] = {"label": BASE_MODEL_LABEL, "adapter": None, "training": None}
+    if "latest" in models:
+        models = {"equivalence": {**models["latest"], "label": "의미·시간 조건 분석 (최신 개선)",
+                                  "decision_policy": "function_v3"},
+                  "semantic": {**models["latest"], "label": "의미·업무 흐름 분석 (이전 개선)",
+                               "decision_policy": "function_v2"},
+                  "functional": {**models["latest"], "label": "기능·조건 중심 분석 (이전 개선)",
+                                  "decision_policy": "function_v1"}, **models}
     return models
 
 
@@ -246,7 +257,8 @@ def parse_uploaded_file(filename: str, content: bytes) -> list[dict]:
 
 def clear_analysis() -> None:
     """다른 파일·모델의 결과가 남아 있지 않도록 분석 상태를 지웁니다."""
-    for key in ("analysis_result", "analysis_model"):
+    for key in ["analysis_result", "analysis_model", *[
+            key for key in st.session_state if key.startswith("review_")]]:
         st.session_state.pop(key, None)
 
 
@@ -275,6 +287,7 @@ class _ModelSlot:
         self.adapter = None
         self.max_new_tokens = None
         self.merge_adapter = None
+        self.decision_policy = None
 
     def load(self, model_key: str, max_new_tokens: int = 384, merge_adapter: bool = True):
         from src.inference import InferenceConfig, RequirementClassifier
@@ -283,11 +296,14 @@ class _ModelSlot:
             raise ValueError("응답 최대 토큰은 1 이상의 정수여야 합니다.")
         if type(merge_adapter) is not bool:
             raise ValueError("Adapter 병합 설정은 참 또는 거짓이어야 합니다.")
-        adapter = selected_model(model_key)["adapter"]
+        selection = selected_model(model_key)
+        adapter = selection["adapter"]
+        decision_policy = selection.get("decision_policy", "legacy")
         merge_adapter = merge_adapter and adapter is not None
         with self.lock:
             if (self.classifier is not None and self.adapter == adapter
                     and self.max_new_tokens == max_new_tokens and self.merge_adapter == merge_adapter
+                    and self.decision_policy == decision_policy
                     and getattr(self.classifier, "is_usable", True)):
                 return self.classifier
             # 새 모델을 먼저 로딩하면 두 모델이 동시에 GPU 메모리를 점유하게 됩니다.
@@ -295,16 +311,18 @@ class _ModelSlot:
             self.adapter = None
             self.max_new_tokens = None
             self.merge_adapter = None
+            self.decision_policy = None
             gc.collect()
             torch = sys.modules.get("torch")
             if torch is not None and torch.cuda.is_available():
                 torch.cuda.empty_cache()
             self.classifier = RequirementClassifier(InferenceConfig(
                 adapter=adapter, local_files_only=True, max_new_tokens=max_new_tokens,
-                merge_adapter=merge_adapter))
+                merge_adapter=merge_adapter, cache_dir=MODEL_CACHE, decision_policy=decision_policy))
             self.adapter = adapter
             self.max_new_tokens = max_new_tokens
             self.merge_adapter = merge_adapter
+            self.decision_policy = decision_policy
             return self.classifier
 
 
@@ -377,54 +395,30 @@ def analysis_json(result: dict) -> bytes:
 
 
 def render_analysis(result: dict, requirements: list[dict]) -> None:
-    stats = result["stats"]
-    result_title = f"요구사항 {stats['requirement_count']}건 → {stats['group_count']}개 그룹"
-    if stats["failed_pairs"]:
-        st.warning(f"일부 비교를 완료하지 못했습니다. {result_title}")
-    else:
-        st.success(result_title)
-    st.caption(
-        f"비교 {stats['pair_count']}쌍 · 성공 {stats['successful_pairs']}쌍 · "
-        f"실패 {stats['failed_pairs']}쌍 · 분석 {stats['elapsed_seconds']:.1f}초"
-    )
-    if result.get("run", {}).get("pair_inference_method") == "predict_relations":
-        counts = result["run"]["pair_explanation_counts"]
-        st.caption(f"관계만 판정 {counts['not_requested']}쌍 · 상세 설명으로 대체 {counts['generated']}쌍. 그룹 요약과 원문별 조건은 별도로 제공합니다.")
-    for warning in result.get("warnings", []):
-        st.warning(warning)
-    rows = group_rows(result["groups"])
-    st.dataframe(rows, column_config=GROUP_COLUMNS, hide_index=True)
-    by_id = {item["req_id"]: item for item in requirements}
-    for group in result["groups"]:
-        with st.expander(f"{group['group_id']} · {group['group_name']}"):
-            st.text(group["summary"])
-            st.write("조건·차이 검토")
-            st.text(group["diff_conditions"] or "없음")
-            for warning in group.get("warnings", []):
-                st.warning(warning)
-            st.write("원문 확인")
-            for req_id in group["req_ids"]:
-                item = by_id[req_id]
-                st.caption(f"{req_id} · {item.get('source_req_id', '')} · {item.get('source_location', '')}")
-                st.text(item["req_text"])
-    failed = [pair for pair in result["pair_results"] if pair.get("status") != "ok"]
-    if failed:
-        with st.expander(f"비교하지 못한 쌍 {len(failed)}건"):
-            st.caption("실패한 비교는 무관 판정과 구분됩니다. 원문과 오류를 확인하고 다시 분석할 수 있습니다.")
-            st.caption("응답 길이 제한 오류이면 처리 설정의 응답 최대 토큰을 768로 높여 다시 분석해 주세요.")
-            st.dataframe([
-                {"요구사항 A": pair["req_a_id"], "요구사항 B": pair["req_b_id"],
-                 "오류": pair.get("error", "")} for pair in failed
-            ], hide_index=True)
-    st.download_button("그룹 결과 CSV 다운로드", data=group_csv(rows),
-                       file_name="reqcheck-groups.csv", mime="text/csv", on_click="ignore")
-    st.download_button("전체 분석 JSON 다운로드", data=analysis_json(result),
-                       file_name="reqcheck-analysis.json", mime="application/json", on_click="ignore")
+    from src.result_view import render_result
+
+    render_result(result, requirements)
+    st.divider()
+    st.caption("검색·필터와 관계없이 문서 전체의 결과를 내려받습니다.")
+    left, right = st.columns(2)
+    left.download_button("그룹 결과 CSV 다운로드", data=group_csv(group_rows(result["groups"])),
+                         file_name="reqcheck-groups.csv", mime="text/csv", on_click="ignore", width="stretch")
+    right.download_button("전체 분석 JSON 다운로드", data=analysis_json(result),
+                          file_name="reqcheck-analysis.json", mime="application/json", on_click="ignore", width="stretch")
 
 
 def main() -> None:
     st.set_page_config(page_title="ReqCheck", layout="wide")
+    st.html("""<style>
+        .stMainBlockContainer {max-width: 1180px; padding-top: 3.5rem;}
+        h1 {letter-spacing: -.045em;}
+        [data-testid="stMetricValue"] {font-weight: 650;}
+        [data-testid="stMetricLabel"] {white-space: normal;}
+        [data-testid="stText"] {font-family: inherit; line-height: 1.8;}
+        [data-baseweb="tab-list"] {gap: 1.5rem;}
+        </style>""")
     st.title("ReqCheck")
+    st.caption("요구사항 분석 워크스페이스 · 모델의 판정을 원문과 대조하는 공간")
     extraction_tab, analysis_tab = st.tabs(["요구사항 추출", "문서 분석 결과"])
     with extraction_tab:
         uploaded_file = st.file_uploader("제안요청서 업로드", type=["pdf", "hwp", "hwpx"],
@@ -445,74 +439,86 @@ def main() -> None:
             render_requirements(requirements)
 
     with analysis_tab:
-        models = available_models()
-        choices = list(models)
-        if st.session_state.get("analysis_model_choice") not in models:
-            st.session_state["analysis_model_choice"] = choices[0]
-            clear_analysis()
-        model_key = st.selectbox("분석 모델", choices, key="analysis_model_choice",
-                                 format_func=lambda key: models[key]["label"], on_change=clear_analysis)
-        model = models[model_key]
-        model_label = model["label"]
-        if model["training"] is not None:
-            counts = model["training"]["split_counts"]
-            st.caption(f"{model_label} · 학습 {counts['train']}쌍 / 검증 {counts['val']}쌍 / 평가 {counts['test']}쌍")
-            if model_key == "previous":
-                st.caption("이 모델은 수정 전 라벨로 학습한 비교용 버전입니다.")
-        with st.expander("처리 설정"):
-            detailed_pairs = st.checkbox("쌍별 상세 설명 생성", value=False, key="analysis_detailed_pairs",
-                                         on_change=clear_analysis,
-                                         help="기본 분석은 관계 판정 후 그룹 요약과 원문별 조건을 제공합니다. 이 옵션을 켜면 모든 쌍의 상세 근거·차이점도 생성해 JSON에 저장하므로 더 오래 걸립니다.")
-            merge_adapter = st.checkbox("학습 어댑터 병합 가속", value=True, key="analysis_merge_adapter",
-                                        disabled=model["adapter"] is None, on_change=clear_analysis,
-                                        help="학습 모델의 비교를 빠르게 실행합니다. 현재 모델은 비교 중 시스템 메모리를 약 2.6GiB 추가 사용하고 종료 후 해제합니다. 끄면 기존 방식으로 실행합니다.")
-            batch_size = st.selectbox("한 번에 비교할 쌍 수", [4, 2, 1], key="analysis_batch_size",
-                                      on_change=clear_analysis,
-                                      help="GPU 메모리 부족 오류가 나면 2 또는 1로 줄여 다시 분석하세요.")
-            max_new_tokens = st.selectbox("응답 최대 토큰", [384, 768, 1024], key="analysis_max_new_tokens",
+        result_area = st.container()
+        with st.expander("분석 설정 및 실행", expanded=st.session_state.get("analysis_result") is None):
+            models = available_models()
+            choices = list(models)
+            if st.session_state.get("analysis_model_choice") not in models:
+                st.session_state["analysis_model_choice"] = choices[0]
+                clear_analysis()
+            model_key = st.selectbox("분석 모델", choices, key="analysis_model_choice",
+                                     format_func=lambda key: models[key]["label"], on_change=clear_analysis)
+            model = models[model_key]
+            model_label = model["label"]
+            function_policy = model.get("decision_policy") in FULL_COMPARISON_POLICIES
+            if model["training"] is not None:
+                counts = model["training"]["split_counts"]
+                st.caption(f"{model_label} · 학습 {counts['train']}쌍 / 검증 {counts['val']}쌍 / 평가 {counts['test']}쌍")
+                if model_key == "previous":
+                    st.caption("이 모델은 수정 전 라벨로 학습한 비교용 버전입니다.")
+            with st.expander("처리 설정"):
+                if function_policy:
+                    detailed_pairs = True
+                    st.caption("개선 분석은 기능·조건의 비교 근거를 먼저 생성하므로 쌍별 설명을 항상 제공합니다.")
+                else:
+                    detailed_pairs = st.checkbox("쌍별 상세 설명 생성", value=False, key="analysis_detailed_pairs",
+                                                 on_change=clear_analysis,
+                                                 help="기본 분석은 관계 판정 후 그룹 요약과 원문별 조건을 제공합니다. 이 옵션을 켜면 모든 쌍의 상세 근거·차이점도 생성해 JSON에 저장하므로 더 오래 걸립니다.")
+                merge_adapter = st.checkbox("학습 어댑터 병합 가속", value=True, key="analysis_merge_adapter",
+                                            disabled=model["adapter"] is None, on_change=clear_analysis,
+                                            help="학습 모델의 비교를 빠르게 실행합니다. 현재 모델은 비교 중 시스템 메모리를 약 2.6GiB 추가 사용하고 종료 후 해제합니다. 끄면 기존 방식으로 실행합니다.")
+                batch_size = st.selectbox("한 번에 비교할 쌍 수", [4, 2, 1], key="analysis_batch_size",
                                           on_change=clear_analysis,
-                                          help="응답 길이 제한 오류가 나면 768 또는 1024로 늘려 다시 분석하세요. 처리 시간이 늘어날 수 있습니다.")
-        render_model_comparison(models, configured_max_new_tokens=max_new_tokens)
-        render_speed_comparison(models)
-        if not detailed_pairs:
-            st.caption("빠른 그룹 분석: 각 쌍은 관계를 판정하고, 그룹 요약·원문·조건은 그대로 제공합니다. 쌍별 상세 설명은 기본적으로 생성하지 않으며, 관계를 확정하지 못한 쌍은 상세 방식으로 다시 처리합니다.")
-        else:
-            st.caption("상세 분석: 모든 쌍의 관계와 상세 근거·차이점까지 생성해 JSON에 저장합니다.")
-        if not requirements:
-            st.info("먼저 제안요청서를 업로드하고 요구사항을 추출해 주세요.")
-        else:
-            count = len(requirements)
-            st.caption(f"요구사항 {count}건의 {count * (count - 1) // 2}쌍을 비교하고 그룹별 요약을 만듭니다. 문서 길이에 따라 시간이 걸릴 수 있습니다.")
-        if st.button("문서 전체 분석", disabled=not requirements, type="primary"):
-            clear_analysis()
-            progress = st.progress(0.0, text="모델을 준비하고 있어요.")
+                                          help="GPU 메모리 부족 오류가 나면 2 또는 1로 줄여 다시 분석하세요.")
+                max_new_tokens = st.selectbox("응답 최대 토큰", [384, 768, 1024], key="analysis_max_new_tokens",
+                                              on_change=clear_analysis,
+                                              help="응답 길이 제한 오류가 나면 768 또는 1024로 늘려 다시 분석하세요. 처리 시간이 늘어날 수 있습니다.")
+            if not function_policy:
+                render_model_comparison(models, configured_max_new_tokens=max_new_tokens)
+                render_speed_comparison(models)
+            if model.get("decision_policy") == "function_v3":
+                st.caption("같은 의무를 다르게 표현한 문장과 동등한 시간 조건을 추가 검토합니다. 두 문장의 실제 조건 차이를 순서를 바꿔 확인하므로 이전 분석보다 시간이 더 걸립니다.")
+            elif model.get("decision_policy") == "function_v2":
+                st.caption("기능·조건을 비교한 뒤 문장 순서를 바꿔 의미상 중복과 명시적인 업무 연결을 추가 검토합니다. 기존 개선 분석보다 시간이 더 걸립니다.")
+            elif function_policy:
+                st.caption("구체적인 기능과 조건의 비교 근거를 먼저 생성한 뒤 관계를 판정합니다. 같은 보안·운영 분야라는 이유만으로 묶지 않도록 기준과 예시를 보강했습니다. 기존 빠른 판정보다 시간이 더 걸립니다.")
+            elif not detailed_pairs:
+                st.caption("빠른 그룹 분석: 각 쌍은 관계를 판정하고, 그룹 요약·원문·조건은 그대로 제공합니다. 쌍별 상세 설명은 기본적으로 생성하지 않으며, 관계를 확정하지 못한 쌍은 상세 방식으로 다시 처리합니다.")
+            else:
+                st.caption("상세 분석: 모든 쌍의 관계와 상세 근거·차이점까지 생성해 JSON에 저장합니다.")
+            if not requirements:
+                st.info("먼저 제안요청서를 업로드하고 요구사항을 추출해 주세요.")
+            else:
+                count = len(requirements)
+                st.caption(f"요구사항 {count}건의 {count * (count - 1) // 2}쌍을 비교하고 그룹별 요약을 만듭니다. 문서 길이에 따라 시간이 걸릴 수 있습니다.")
+            if st.button("문서 전체 분석", disabled=not requirements, type="primary"):
+                clear_analysis()
+                progress = st.progress(0.0, text="모델을 준비하고 있어요.")
 
-            def update_progress(completed, total):
-                progress.progress(completed / total if total else 1.0,
-                                  text=f"요구사항 비교 {completed}/{total}쌍 · 비교가 끝나면 그룹 요약을 생성합니다.")
+                def update_progress(completed, total):
+                    progress.progress(completed / total if total else 1.0,
+                                      text=f"요구사항 비교 {completed}/{total}쌍 · 비교가 끝나면 그룹 요약을 생성합니다.")
 
-            try:
-                with st.spinner("문서 전체를 비교하고 그룹 요약을 만들고 있어요."):
-                    result = run_analysis(requirements, model_key, update_progress, batch_size=batch_size,
-                                          max_new_tokens=max_new_tokens, detailed_pairs=detailed_pairs,
-                                          merge_adapter=merge_adapter)
-                st.session_state["analysis_result"] = result
-                st.session_state["analysis_model"] = model_label
-            except Exception as error:
-                st.error(f"문서를 분석하지 못했습니다. {error}")
-                st.info("학습·추론 패키지와 로컬 모델 파일을 먼저 준비해 주세요. 실행 방법은 guide_app.md를 확인하세요.")
-            finally:
-                progress.empty()
+                try:
+                    with st.spinner("문서 전체를 비교하고 그룹 요약을 만들고 있어요."):
+                        result = run_analysis(requirements, model_key, update_progress, batch_size=batch_size,
+                                              max_new_tokens=max_new_tokens, detailed_pairs=detailed_pairs,
+                                              merge_adapter=merge_adapter)
+                    st.session_state["analysis_result"] = result
+                    st.session_state["analysis_model"] = model_label
+                except Exception as error:
+                    st.error(f"문서를 분석하지 못했습니다. {error}")
+                    st.info("학습·추론 패키지와 로컬 모델 파일을 먼저 준비해 주세요. 실행 방법은 guide_app.md를 확인하세요.")
+                finally:
+                    progress.empty()
         result = st.session_state.get("analysis_result")
         if result is not None:
-            if result["stats"]["pair_count"]:
-                st.caption(f"사용 모델: {st.session_state.get('analysis_model', model_label)}")
-                execution = result.get("run", {}).get("model", {}).get("adapter_execution", {})
-                if execution.get("pair_mode") in {"merged", "separate"}:
-                    st.caption("분석 시 어댑터 병합 가속: " + ("사용" if execution["pair_mode"] == "merged" else "미사용"))
-            else:
-                st.caption("단독 요구사항은 모델 비교 없이 원문에서 요약했습니다.")
-            render_analysis(result, requirements)
+            with result_area:
+                if result["stats"]["pair_count"]:
+                    st.caption(f"사용 모델: {st.session_state.get('analysis_model', model_label)}")
+                else:
+                    st.caption("단독 요구사항은 모델 비교 없이 원문에서 요약했습니다.")
+                render_analysis(result, requirements)
 
 
 if __name__ == "__main__":
